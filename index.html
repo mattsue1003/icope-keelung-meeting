@@ -216,6 +216,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .tlr .tx small{display:block;font-size:21px;color:var(--soft);font-weight:500;margin-top:2px}
 .tlr:nth-child(4) .tx{border-left-color:var(--coral)} .tlr:nth-child(5) .tx{border-left-color:var(--gold)}
 
+ul.sm li{font-size:21.5px;line-height:1.45;margin-bottom:7px}
 /* 借鏡表 */
 .bench{display:grid;grid-template-columns:1.05fr .7fr 1.35fr 1.45fr;column-gap:14px;row-gap:0;align-items:center}
 .bench>div{padding:13px 4px;border-bottom:1.5px solid var(--line);font-size:23px}
@@ -328,6 +329,7 @@ const PREFIX='klicope1215-';
 const PUBLIC_URL='https://mattsue1003.github.io/icope-keelung-meeting/';
 const SURVEY_URL='https://forms.gle/MtLx4dEbPRikmCUY6';
 const RES_URL='https://mattsue1003.github.io/taiwan-icope-resources/?c='+encodeURIComponent('基隆市');
+const MUS_URL='https://mattsue1003.github.io/museum-map/';
 const RES_SHORT='mattsue1003.github.io/taiwan-icope-resources';
 const qs=new URLSearchParams(location.search);
 const IS_HOST=qs.has('host'), IS_DEMO=qs.has('demo');
@@ -374,6 +376,9 @@ const ACTS={
     ex:'基隆 66.1%，是第三組最高（第三組平均 57.9%）。找新個案，基隆做得很好。'},
   q4:{type:'quiz',label:'搶答 4',q:'截至 115 年 10 月底，基隆市的「轉介率」大約是多少？',opts:['31.5%','46.4%','59.8%','70%'],ans:0,sec:20,
     ex:'基隆 31.5%，第三組平均 46.4%。116 年轉介率列為新指標，滿分門檻是 70%，這是今天要一起想辦法的重點。'},
+  p_visit:{type:'poll',label:'對照檢查｜小調查',q:'國健署訪查後給的這些建議，你的機構已經在做哪幾項？',hint:'可複選',multi:true,max:7,
+    opts:['把 ICOPE 融入掛號或門診流程','醫師有參與異常個案的處置與病歷記載','有院內外轉介流程，並追蹤未轉介原因','定期檢視收案量、異常率、轉介率','有專責人員或工作小組','有給第一線人員獎勵','都還沒有'],
+    demo:[[0,5],[0,1,3],[6],[2,4],[0],[1,2],[6],[0,3,5],[4],[0,1],[6],[2,5]]},
   p_self:{type:'poll',label:'匿名自評',q:'你估計自己機構今年的「初評異常率」，大約落在哪裡？',hint:'匿名。不知道也沒關係，這正是今天要帶回去查的',
     opts:['5% 以下','5–15%','15–30%','30% 以上','沒看過這個數字'],demo:[4,1,0,4,1,2,4,0,1,4,3,1]},
   b_bench:{type:'board',label:'互相借鏡｜留言板',q:'你看過其他縣市、其他院所，哪一個做法值得基隆學？',ph:'例如：某縣市拿報告當天排複評、某院所用 LINE 群組提醒後測…'},
@@ -688,8 +693,41 @@ const DECK=[
      <div class="card" style="background:#FFF1C9;border-color:transparent"><p>服務費至少 <b class="hl">30%</b> 要回饋給實際執行評估的一線人員，並保留佐證。</p></div>
     </div>
    </div>`},
+ {kind:'std',title:'116 年容易漏掉的幾個細節',src:SRC2+'（縣市提問與回應）、116 年作業須知',html:`${head('116 年新制','還有幾個容易漏掉的細節')}
+   <div class="body" style="gap:16px;margin-top:22px">
+    <div class="col" style="gap:14px">
+     <div class="card" style="padding:16px 24px"><h3>國健署每週、每月都在看</h3><p style="font-size:22.5px">服務量、初評異常率、複評異常率、<b class="hl">複評率</b>。不是年底才算。</p></div>
+     <div class="card" style="padding:16px 24px"><h3>追蹤表的「未轉介原因」</h3><p style="font-size:22.5px">填「已接受處置」或「自行就醫」：可排除在追蹤完成率之外，但仍可做後測。<br>填「個案拒絕」：<b class="hl">仍要納入管理</b>。</p></div>
+     <div class="card" style="padding:16px 24px"><h3>跨年度的個案</h3><p style="font-size:22.5px">115 年收的個案，116 年完成轉介、追蹤或後測，一樣可以計入、可以核銷。</p></div>
+    </div>
+    <div class="col" style="gap:14px">
+     <div class="card" style="padding:16px 24px"><h3>機構獎勵</h3><p style="font-size:22.5px"><b class="hl">不能按件計酬</b>，要依各機構的達標情形訂定獎勵方案。</p></div>
+     <div class="card" style="padding:16px 24px"><h3>表單與保存</h3><p style="font-size:22.5px">同意書和紙本量表一樣保存 3 年。新表單不必再詢問是否轉介失智共照中心、社區營養推廣中心。</p></div>
+     <div class="card" style="padding:16px 24px"><h3>系統與訓練</h3><p style="font-size:22.5px">新系統預計 1 月前上線，上線前可用批次匯入格式先登打。新機構經衛生局同意，人員就能先上線上課程；實務課程可跨縣市報名。</p></div>
+    </div>
+   </div>`},
  act('p_fee'),
  sec('03','一起想辦法','六個議題，每一個都請你用手機說出想法。<br>沒有標準答案，現場的經驗就是最好的資料。'),
+ {kind:'std',title:'國健署訪查 20 家機構後的建議',src:SRC2+'（115 年機構異常訪查篩選原則與建議彙整）',html:`${head('別人怎麼被建議的','國健署今年訪查 20 家機構，給了這些建議','被挑中訪查的條件：收案 100 人以上，而且異常率或介入率落在同層級最後 10%。')}
+   <div class="body" style="gap:16px;margin-top:20px">
+    <div class="card" style="flex:1;padding:18px 24px"><h3>醫院</h3><ul class="sm">
+     <li><b>擴大收案</b>：各臨床科部、門診都收，醫師主動發掘</li>
+     <li><b>跨科部轉介機制</b>：醫師評估、衛教、後續追蹤</li>
+     <li><b>融入系統</b>：門診、成人健檢、院內資訊系統</li>
+     <li><b>跨專業小組</b>：依收案量配置專職人員</li></ul></div>
+    <div class="card" style="flex:1;padding:18px 24px"><h3>診所</h3><ul class="sm">
+     <li><b>融入掛號及門診流程</b>，主動發掘符合資格的長者</li>
+     <li><b>醫師參與</b>：異常評估、病歷記載、後續處置</li>
+     <li><b>院內外轉介流程</b>：追蹤成效與未轉介原因</li>
+     <li><b>工作小組</b>：定期檢視收案、異常、轉介</li></ul></div>
+    <div class="card" style="flex:1;padding:18px 24px"><h3>衛生所</h3><ul class="sm">
+     <li><b>拓展來源</b>：門診、巡迴醫療、社區據點</li>
+     <li><b>納入醫師看診流程</b>：評估、衛教、轉介</li>
+     <li><b>在地網絡</b>：村里長、A／B 單位、藥局、NGO</li>
+     <li><b>品質會議</b>：異常個案討論，主管支持與人員獎勵</li></ul></div>
+   </div>
+   <div class="card" style="margin-top:14px;padding:14px 26px;background:#FFF1C9;border-color:transparent"><p style="font-size:23px">三個層級都被提醒同一件事：<b class="hl">加強標準化操作訓練，提升異常辨識率</b>，還有<b class="hl">改善評估空間，增加人員獎勵</b>。</p></div>`},
+ act('p_visit',`<div class="card"><h3>怎麼用這一題</h3><p>票數高的，請那些機構等一下分享怎麼做到；票數低的，就是 116 年可以一起補的。</p></div>`),
  {kind:'std',title:'闔家歡健康篩檢融合 ICOPE：複評的缺口在哪裡',src:'現況說明依衛生局與現場夥伴的說明整理；複評率為國民健康署統計（至 115.10.31）；右側為討論方向，不是既定做法',html:`${head('議題 1｜提升複評率','闔家歡健康篩檢：複評留到「回來拿報告」才做')}
    <div class="body" style="margin-top:26px">
     <div class="col">
@@ -738,6 +776,7 @@ const DECK=[
  act('c_where',`<div class="card"><h3>算轉介的去向（介入點）</h3><ul><li>醫療轉介</li><li>社區資源</li><li>長照管理中心</li><li>失智共照中心</li><li>機構直接介入</li></ul></div>
    <div class="card" style="background:#FBE3DB;border-color:transparent"><p>只做衛教指導、未轉介，<b class="hl">不計入</b>轉介率。</p></div>`),
  {kind:'res',title:'轉介資源資料庫：不知道轉去哪，先查這裡'},
+ {kind:'mus',title:'社會處方箋：全台博物館友善地圖'},
  act('b_wish',`<div class="card"><h3>衛生局 116 年已規劃</h3><ul><li>實務操作課程：3 月、7 月</li><li>工作坊：4 月</li><li>共學活動：5 月、9 月</li><li>實地訪查與輔導</li><li>社區聯絡員協助媒合</li></ul></div>
    <div class="card"><h3>請幫忙</h3><p>看到認同的留言就按讚，讓最需要的事浮上來。</p></div>`),
  act('p_course'),act('p_form'),act('b_course'),
@@ -830,6 +869,13 @@ function slideHTML(s,i){
      <div class="pinBig">${S.pin}</div><div style="font-size:26px;font-weight:700;color:var(--soft)">已加入 <span data-cnt style="color:var(--coral);font-size:40px;font-family:var(--serif)">0</span> 人</div><div class="people" id="people"></div></div></div>${foot}</section>`;
   if(s.kind==='leader') return `<section class="slide" data-i="${i}">${head('搶答成績',esc(s.title),esc(s.sub))}<div class="leader" id="lead-${i}"></div>${foot}</section>`;
   if(s.kind==='summary') return `<section class="slide" data-i="${i}">${head('今日共識','我們一起決定的事','以下內容由現場的投票與留言即時產生')}<div class="body" id="summary"></div>${foot}</section>`;
+  if(s.kind==='mus') return `<section class="slide" data-i="${i}">${head('送給大家的工具','社會處方箋：轉介不只有門診和據點','全台博物館友善地圖。對情緒低落、少出門、社會參與少的長者，「去走一走」也可以是一張處方。')}
+     <div class="joinBox" style="gap:50px"><a class="qrlk" href="${MUS_URL}" target="_blank" rel="noopener" title="開啟博物館友善地圖"><div class="qrBig" data-qr="m"></div></a><div style="flex:1;min-width:0">
+      <div class="stats" style="grid-template-columns:repeat(3,1fr);gap:18px"><div class="stat hot" style="padding:20px 24px"><div class="n" style="font-size:62px">421<small>館</small></div><div class="l">全台博物館，地圖上找</div></div>
+       <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:36px;line-height:1.72;white-space:nowrap">社會處方箋</div><div class="l">可篩選有提供的館</div></div>
+       <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:36px;line-height:1.72;white-space:nowrap">易讀本・無障礙</div><div class="l">失智、行動不便也能去</div></div></div>
+      <div class="card" style="margin-top:18px"><ul><li><b>適合誰</b>：憂鬱或社會照護評估異常、獨居、少出門的長者與家屬</li><li><b>為什麼是博物館</b>：多為無障礙設計，雨天也能去，全家可以一起</li><li><b>未來可以一起開發</b>：基隆在地場館與活動，做成基隆版社會處方箋</li></ul></div>
+      <p class="sub" style="font-size:22px;margin-top:14px"><a class="lk" href="${MUS_URL}" target="_blank" rel="noopener">開啟地圖 ↗ mattsue1003.github.io/museum-map</a>　｜　出發前請先向場館確認</p></div></div>${foot}</section>`;
   if(s.kind==='res') return `<section class="slide" data-i="${i}">${head('送給大家的工具','不知道轉去哪？先查這裡','全台 ICOPE 轉介資源資料庫，掃碼就直接打開基隆市。手機上現在也有按鈕可以開啟。')}
      <div class="joinBox" style="gap:50px"><a class="qrlk" href="${RES_URL}" target="_blank" rel="noopener" title="開啟資源資料庫"><div class="qrBig" data-qr="r"></div></a><div style="flex:1;min-width:0">
       <div class="stats" style="grid-template-columns:repeat(3,1fr);gap:18px"><div class="stat hot" style="padding:20px 24px"><div class="n" style="font-size:62px">189<small>個</small></div><div class="l">基隆市轉介單位</div></div>
@@ -844,13 +890,13 @@ function slideHTML(s,i){
      <div class="src">頻道為引導者整理的參考清單，內容以各頻道為準；聽力目前沒有找到合適的長者衛教頻道。AI 整理的內容請回頭對照原影片</div><div class="pageno">${i+1}／${DECK.length}</div></section>`;
   if(s.kind==='end') return `<section class="slide" data-i="${i}">${head('最後一件事','謝謝大家，請留下你的回饋','掃描 QR Code 填寫滿意度問卷，大約 2 分鐘。')}
      <div class="joinBox"><a class="qrlk" href="${SURVEY_URL}" target="_blank" rel="noopener" title="開啟滿意度問卷"><div class="qrBig" data-qr="v"></div></a><div><div class="card" style="max-width:720px"><h3>今天的討論紀錄</h3><p>所有投票結果、文字雲與留言，會整理成會議紀錄提供給衛生局，作為 116 年規劃的參考。</p></div>
-     <p class="sub" style="margin-top:22px">問卷連結：<a class="lk" href="${SURVEY_URL}" target="_blank" rel="noopener">${SURVEY_URL.replace('https://','')} ↗</a>　｜　<a class="lk" href="${RES_URL}" target="_blank" rel="noopener">轉介資源資料庫 ↗</a></p>
+     <p class="sub" style="margin-top:22px">問卷連結：<a class="lk" href="${SURVEY_URL}" target="_blank" rel="noopener">${SURVEY_URL.replace('https://','')} ↗</a>　｜　<a class="lk" href="${RES_URL}" target="_blank" rel="noopener">轉介資源資料庫 ↗</a>　｜　<a class="lk" href="${MUS_URL}" target="_blank" rel="noopener">博物館友善地圖 ↗</a></p>
      <p style="font-family:var(--serif);font-size:54px;font-weight:900;color:var(--teal-d);margin-top:30px">明年見，一起把長者接住。</p></div></div>${foot}</section>`;
   return `<section class="slide ${s.kind==='cover'?'cover':s.kind==='sec'?'sec':''}" data-i="${i}">${s.html}${s.kind==='std'?foot:''}</section>`;
 }
 function drawQRs(){
   $$('[data-qr]').forEach(el=>{if(el.dataset.done||typeof QRCode==='undefined')return;const k=el.dataset.qr;
-    try{new QRCode(el,{text:k==='v'?SURVEY_URL:k==='r'?RES_URL:joinUrl(),width:k==='s'?208:760,height:k==='s'?208:760,correctLevel:QRCode.CorrectLevel.M});el.dataset.done=1;}catch(e){}});
+    try{new QRCode(el,{text:k==='v'?SURVEY_URL:k==='r'?RES_URL:k==='m'?MUS_URL:joinUrl(),width:k==='s'?208:760,height:k==='s'?208:760,correctLevel:QRCode.CorrectLevel.M});el.dataset.done=1;}catch(e){}});
   $$('[data-url]').forEach(el=>el.textContent=shortUrl());
 }
 const cur=()=>DECK[S.i], curAct=()=>cur().act||null;
@@ -952,6 +998,7 @@ function stateFor(pid){
   if(sl.kind==='leader'||sl.kind==='end'){o.score=score(pid);const r=ranking();o.rank=r.findIndex(x=>x.pid===pid)+1;o.of=r.length;}
   if(sl.kind==='end')o.survey=SURVEY_URL;
   if(sl.kind==='end'||sl.kind==='res')o.resUrl=RES_URL;
+  if(sl.kind==='end'||sl.kind==='mus')o.musUrl=MUS_URL;
   if(sl.kind==='yt')o.yt=YT;
   if(!id)return o;
   const A=ACTS[id],d=D(id);
@@ -1178,10 +1225,11 @@ function renderPhone(){
   let h=top;
   if(!A){
     if(st.kind==='end')h+=`<div class="pc"><span class="pb">最後一件事</span><h2>請幫忙填寫滿意度問卷</h2><p class="s">大約 2 分鐘，謝謝你今天的參與。</p><a class="btn c" style="text-align:center;text-decoration:none" href="${esc(st.survey)}" target="_blank" rel="noopener">開啟問卷</a></div>
-      <div class="pc"><span class="pb" style="background:var(--teal)">帶回去用</span><h2>全台 ICOPE 轉介資源資料庫</h2><p class="s">不知道轉去哪的時候，先查這裡。</p><a class="btn" style="text-align:center;text-decoration:none" href="${esc(st.resUrl)}" target="_blank" rel="noopener">開啟基隆市轉介資源</a></div>`;
+      <div class="pc"><span class="pb" style="background:var(--teal)">帶回去用</span><h2>全台 ICOPE 轉介資源資料庫</h2><p class="s">不知道轉去哪的時候，先查這裡。</p><a class="btn" style="text-align:center;text-decoration:none" href="${esc(st.resUrl)}" target="_blank" rel="noopener">開啟基隆市轉介資源</a>${st.musUrl?`<a class="btn" style="text-align:center;text-decoration:none" href="${esc(st.musUrl)}" target="_blank" rel="noopener">開啟博物館友善地圖</a>`:''}</div>`;
     else if(st.kind==='yt')h+=`<div class="pc"><span class="pb" style="background:var(--teal)">延伸學習</span><h2>YouTube 頻道</h2><p class="s">點一下就會開啟頻道。看影片時，可以把網址貼到 Gemini 或 NotebookLM，請 AI 幫你整理重點。</p>
       ${st.yt.map(([d,cs])=>`<p class="s" style="font-weight:900;color:var(--coral);margin-top:14px">${esc(d)}</p>`+cs.map(c=>`<a class="opt" style="text-decoration:none;margin-top:6px" href="https://www.youtube.com/${encodeURI(c[1])}" target="_blank" rel="noopener">▶　${esc(c[0])}</a>`).join('')).join('')}
       <a class="btn" style="text-align:center;text-decoration:none;margin-top:18px" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn" style="text-align:center;text-decoration:none" href="https://notebooklm.google.com/" target="_blank" rel="noopener">開啟 NotebookLM</a></div>`;
+    else if(st.kind==='mus')h+=`<div class="pc"><span class="pb" style="background:var(--teal)">送給大家的工具</span><h2>全台博物館友善地圖</h2><p class="s">社會處方箋的一種：幫少出門、情緒低落的長者找一個可以去走走的地方。可以篩選社會處方箋、易讀本、無障礙。</p><a class="btn c" style="text-align:center;text-decoration:none" href="${esc(st.musUrl)}" target="_blank" rel="noopener">開啟博物館友善地圖</a><p class="note">開啟後回到這一頁，互動會繼續</p></div>`;
     else if(st.kind==='res')h+=`<div class="pc"><span class="pb" style="background:var(--teal)">送給大家的工具</span><h2>全台 ICOPE 轉介資源資料庫</h2><p class="s">選行政區和異常項目，就能找到可以轉介的醫療與非醫療單位，按電話直接撥號。建議開啟後加到手機主畫面或書籤。</p><a class="btn c" style="text-align:center;text-decoration:none" href="${esc(st.resUrl)}" target="_blank" rel="noopener">開啟基隆市轉介資源</a><p class="note">開啟後回到這一頁，互動會繼續</p></div>`;
     else if(st.kind==='leader')h+=`<div class="pc"><div class="big"><div class="e">🏆</div><div class="h">${st.rank?`你是第 ${st.rank} 名`:'還沒有得分'}</div><div class="d">目前總分 ${(st.score||0).toLocaleString()} 分<br>排行榜在大螢幕上</div></div></div>`;
     else h+=`<div class="pc"><div class="big"><div class="e">👀</div><div class="h">請看大螢幕</div><div class="d">${esc(st.title)}<br>有互動題目時，這裡會自動出現</div></div></div>`;
