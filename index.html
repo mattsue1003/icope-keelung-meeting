@@ -371,6 +371,9 @@ const ACTS={
     demo:[1,2,0,3,1,2,3,1,2,0,3,2]},
   p_fee:{type:'poll',label:'匿名調查',q:'服務費回饋給一線評估人員，你的單位目前的情況是？',hint:'完全匿名',opts:['已經有明確的回饋機制','有回饋，但沒有固定做法','目前沒有','我不清楚'],
     demo:[1,2,0,3,1,2,1,3,0,2,1,3]},
+  p_family:{type:'poll',label:'議題 1｜投票',q:'合家歡健檢初評異常的長者，怎麼接到複評最可行？',hint:'最多選 2 項',multi:true,max:2,
+    opts:['健檢現場直接加設複評站','當場幫長者約好複評的日期與院所','把名單交給轄區衛生所追蹤','由長者平常看診的院所接手','事後用電話或 LINE 提醒回來','其他做法（請寫在下一題留言板）'],
+    demo:[[0,1],[1,2],[0],[2,3],[1,4],[0,2],[1],[3,4],[0,1],[2],[1,3],[0,4]]},
   b_reassess:{type:'board',label:'議題 1｜留言板',q:'長者初評異常卻沒回來複評，卡在哪裡？你們怎麼解決？',ph:'例如：當天就接著做複評、約下次回診一起做…',
     demo:['初評當天時間不夠，長者趕著回家，約了下次就沒來','我們改成初評異常就當場接著複評，不另外約','家屬陪同的比較會回來，獨居的很難約','跟慢性病回診日綁在一起，藥師先提醒','打電話三次沒接就很難繼續','診所人力只有一位護理師，門診忙就排不進去','用 LINE 提醒回診很有效']},
   p_time:{type:'poll',label:'議題 2｜小調查',q:'實際做一位長者的初評（含說明與衛教），大約花多久？',opts:['10 分鐘以內','10 至 20 分鐘','20 至 30 分鐘','30 分鐘以上'],
@@ -584,6 +587,22 @@ const DECK=[
    </div>`},
  act('p_fee'),
  sec('03','一起想辦法','六個議題，每一個都請你用手機說出想法。<br>沒有標準答案，現場的經驗就是最好的資料。'),
+ {kind:'std',title:'合家歡健檢融合 ICOPE：複評的缺口在哪裡',src:'現況說明依衛生局與現場夥伴的觀察整理；右側為討論方向，不是既定做法',html:`${head('議題 1｜提升複評率','基隆特有的合家歡健檢：找得到人，複評卻接不上')}
+   <div class="body" style="margin-top:26px">
+    <div class="col">
+     <div class="card" style="background:var(--teal-d);border-color:transparent"><h3 style="color:var(--gold)">合家歡健檢的優勢</h3><ul><li style="color:#fff">基隆特有，把 ICOPE 融入社區整合式健檢</li><li style="color:#fff">走進社區，一次接觸到很多長者</li><li style="color:#fff">找得到平常不常進醫院的人</li></ul></div>
+     <div class="card" style="background:#FBE3DB;border-color:transparent"><h3>缺口</h3><ul><li>在社區做完初評，<b class="hl">很多異常的長者沒有做到複評</b></li><li>醫院端收案的長者，複評比較做得到</li><li>全市 200 人未完成複評，複評率 86.25%，排名倒數第二</li></ul></div>
+    </div>
+    <div class="col">
+     <div class="card" style="flex:1"><h3>可以一起想的方向</h3><ul>
+      <li><b>現場做完</b>：健檢場次加設複評站，異常當場接著做</li>
+      <li><b>當場約好</b>：離開前就約好複評的日期和院所</li>
+      <li><b>名單接手</b>：異常名單交給轄區衛生所或長者平常看診的院所</li>
+      <li><b>事後提醒</b>：電話、LINE「長者量六力」提醒回來</li></ul>
+      <p style="margin-top:14px;color:var(--coral);font-weight:700">116 年起，初評異常但沒完成複評，不計入服務人數。</p></div>
+    </div>
+   </div>`},
+ act('p_family'),
  act('b_reassess',`<div class="card"><h3>現況</h3><p>初評任一異常 1,455 人，其中 <b class="hl">200 人</b>沒有完成複評。複評率 86.25%，在各縣市排名<b class="hl">倒數第二</b>，還有優化的空間。</p></div>
    <div class="card"><h3>提醒</h3><p>116 年起，初評有異常但未完成複評者，<b class="hl">不計入服務人數</b>，也不計入首評。</p></div>`),
  act('p_time',`<div class="card"><h3>參考</h3><p>國健署估算合理服務量時，以每位長者 <b class="hl">30 分鐘</b>計算。</p></div>
