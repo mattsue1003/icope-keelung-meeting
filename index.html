@@ -385,7 +385,7 @@ const ACTS={
     demo:[1,2,0,3,1,2,3,1,2,0,3,2]},
   p_fee:{type:'poll',label:'匿名調查',q:'服務費回饋給一線評估人員，你的單位目前的情況是？',hint:'完全匿名',opts:['已經有明確的回饋機制','有回饋，但沒有固定做法','目前沒有','我不清楚'],
     demo:[1,2,0,3,1,2,1,3,0,2,1,3]},
-  p_family:{type:'poll',label:'議題 1｜投票',q:'合家歡健檢初評異常的長者，怎麼接到複評最可行？',hint:'最多選 2 項',multi:true,max:2,
+  p_family:{type:'poll',label:'議題 1｜投票',q:'闔家歡篩檢初評異常的長者，怎麼接到複評最可行？',hint:'最多選 2 項',multi:true,max:2,
     opts:['健檢現場直接加設複評站','當場幫長者約好複評的日期與院所','把名單交給轄區衛生所追蹤','由長者平常看診的院所接手','事後用電話或 LINE 提醒回來','其他做法（請寫在下一題留言板）'],
     demo:[[0,1],[1,2],[0],[2,3],[1,4],[0,2],[1],[3,4],[0,1],[2],[1,3],[0,4]]},
   b_reassess:{type:'board',label:'議題 1｜留言板',q:'長者初評異常卻沒回來複評，卡在哪裡？你們怎麼解決？',ph:'例如：當天就接著做複評、約下次回診一起做…',
@@ -641,10 +641,10 @@ const DECK=[
    </div>`},
  act('p_fee'),
  sec('03','一起想辦法','六個議題，每一個都請你用手機說出想法。<br>沒有標準答案，現場的經驗就是最好的資料。'),
- {kind:'std',title:'合家歡健檢融合 ICOPE：複評的缺口在哪裡',src:'現況說明依衛生局與現場夥伴的觀察整理；右側為討論方向，不是既定做法',html:`${head('議題 1｜提升複評率','基隆特有的合家歡健檢：找得到人，複評卻接不上')}
+ {kind:'std',title:'闔家歡健康篩檢融合 ICOPE：複評的缺口在哪裡',src:'現況說明依衛生局與現場夥伴的觀察整理；右側為討論方向，不是既定做法',html:`${head('議題 1｜提升複評率','闔家歡健康篩檢：找得到人，複評卻接不上')}
    <div class="body" style="margin-top:26px">
     <div class="col">
-     <div class="card" style="background:var(--teal-d);border-color:transparent"><h3 style="color:var(--gold)">合家歡健檢的優勢</h3><ul><li style="color:#fff">基隆特有，把 ICOPE 融入社區整合式健檢</li><li style="color:#fff">走進社區，一次接觸到很多長者</li><li style="color:#fff">找得到平常不常進醫院的人</li></ul></div>
+     <div class="card" style="background:var(--teal-d);border-color:transparent"><h3 style="color:var(--gold)">闔家歡健康篩檢的優勢</h3><ul><li style="color:#fff">基隆的社區整合式篩檢，設籍滿 30 歲市民可參加，現場結合 ICOPE</li><li style="color:#fff">走進社區，一次接觸到很多長者</li><li style="color:#fff">找得到平常不常進醫院的人</li></ul></div>
      <div class="card" style="background:#FBE3DB;border-color:transparent"><h3>缺口</h3><ul><li>在社區做完初評，<b class="hl">很多異常的長者沒有做到複評</b></li><li>醫院端收案的長者，複評比較做得到</li><li>全市 200 人未完成複評；10 月底複評率 82.7%（全國 96.7%），22 縣市倒數第二</li></ul></div>
     </div>
     <div class="col">
