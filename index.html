@@ -171,7 +171,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .qopt{border-radius:20px;color:#fff;display:flex;align-items:center;gap:20px;padding:0 30px;font-size:36px;font-weight:900;position:relative;transition:opacity .4s,transform .4s;line-height:1.3}
 .qopt .k{flex:none;width:62px;height:62px;border-radius:16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:36px}
 .qopt .c{margin-left:auto;font-size:26px;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 16px;flex:none}
-.q0{background:#D6492A}.q1{background:#2F6FA8}.q2{background:#C88A12}.q3{background:#1C7C6E}
+.q0{background:#D6492A}.q1{background:#2F6FA8}.q2{background:#C88A12}.q3{background:#1C7C6E}.q4{background:#7A4E8C}.q5{background:#4B5E6B}
+.quizGrid.six{grid-template-columns:1fr 1fr 1fr}.quizGrid.six .qopt{font-size:30px;padding:0 22px;gap:14px}
 .quizGrid.rev .qopt:not(.right){opacity:.28;transform:scale(.97)}
 .quizGrid.rev .qopt.right{box-shadow:0 0 0 7px var(--gold),0 14px 40px rgba(0,0,0,.2)}
 .quizGrid.rev .qopt.right::after{content:"✓";position:absolute;right:-14px;top:-18px;width:60px;height:60px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:36px}
@@ -184,12 +185,24 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .go{background:var(--coral);color:#fff;font-size:26px;font-weight:900;border-radius:16px;padding:16px 34px}
 .go:hover{filter:brightness(1.07)}
 
+/* 猜數字 */
+.numRev{flex:1;display:flex;gap:44px;align-items:center;padding:20px 20px 0}
+.numAns{flex:none;min-width:470px;text-align:center;font-family:var(--serif);font-weight:900;font-size:190px;line-height:1;color:var(--coral);position:relative;animation:pop .6s ease}
+.numAns.q{color:#CFC8B4;animation:none}
+.numAns small{position:absolute;left:0;right:0;top:-44px;font-size:26px;color:var(--soft);font-family:var(--sans);letter-spacing:.3em}
+.numAns i{font-style:normal;font-size:50px;margin-left:10px;color:var(--ink)}
+.numSide{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.numStat{font-size:28px;line-height:1.5;color:#2B4650}
+.numStat b{color:var(--teal-d);font-size:34px;margin-right:6px}
+.numChips{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:hidden}
+.numChips span{background:#EAE3D3;border-radius:999px;padding:3px 14px;font-size:21px;font-weight:700;color:var(--soft)}
+.numChips span.hit{background:var(--gold);color:var(--ink)}
 /* 排行榜 */
-.leader{flex:1;display:flex;flex-direction:column;gap:11px;justify-content:center;max-width:1100px;margin:0 auto;width:100%}
-.lrow{display:grid;grid-template-columns:70px 1fr 150px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 24px;font-size:30px;font-weight:700;animation:pop .5s ease backwards}
-.lrow .r{font-family:var(--serif);font-size:36px;font-weight:900;color:var(--soft)}
+.leader{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center;max-width:1100px;margin:0 auto;width:100%}
+.lrow{display:grid;grid-template-columns:70px 1fr 150px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 24px;font-size:27px;font-weight:700;animation:pop .5s ease backwards}
+.lrow .r{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--soft)}
 .lrow .s{text-align:right;font-family:var(--serif);font-weight:900;color:var(--teal-d)}
-.lrow:nth-child(1){background:var(--gold);border-color:transparent;font-size:38px;padding:16px 24px}
+.lrow:nth-child(1){background:var(--gold);border-color:transparent;font-size:34px;padding:10px 24px}
 .lrow:nth-child(1) .r,.lrow:nth-child(1) .s{color:var(--ink)}
 .lrow:nth-child(2),.lrow:nth-child(3){background:var(--mint);border-color:transparent}
 
@@ -289,12 +302,28 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 const ACTS={
   p_org:{type:'poll',label:'暖身投票',q:'你今天代表哪一類單位？',opts:['醫院','診所','藥局','衛生所','衛生局／其他'],
     demo:[0,0,1,1,1,1,1,2,3,3,3,4]},
+  n1:{type:'num',label:'猜數字 1',q:'猜猜看：基隆市現在有幾位 100 歲以上的人瑞？',unit:'位',min:0,max:5000,sec:30,ans:133,range:133,
+    ex:'133 位（115 年 10 月重陽節前，基隆市政府公布）。全市 65 歲以上長者有 83,390 人。'},
+  q_life:{type:'quiz',label:'搶答',q:'內政部今年 8 月公布的國人平均壽命是幾歲？',opts:['79.84 歲','80.77 歲','81.27 歲','83.98 歲'],ans:2,sec:20,
+    ex:'81.27 歲（女性 84.75、男性 77.93）。但健康平均餘命大約只有 73 歲，中間這 8 年多，就是 ICOPE 想幫長者守住的時間。'},
+  n2:{type:'num',label:'猜數字 2',q:'再猜：基隆市最年長的長者，今年幾歲？',unit:'歲',min:90,max:125,sec:30,ans:null,guess:104,range:8,
+    ex:'答案由衛生局夥伴現場公布。今年重陽節市府慰訪的人瑞當中，就有 104 歲的長者。'},
+  c_expect:{type:'cloud',label:'文字雲',q:'用一個詞，說說你對今天的期待',hint:'每人最多 3 個詞，每個詞 8 個字以內',max:3,len:8,
+    demo:['有收穫','學到方法','交流','解決轉介','聽聽別人怎麼做','交流','準時下課','有收穫','搞懂新規定','交流','認識夥伴','解決轉介','有收穫','被聽見','搞懂新規定','交流']},
+  p_years:{type:'poll',label:'小調查',q:'你做 ICOPE 評估多久了？',opts:['還沒開始，正在了解','今年才開始','1 至 2 年','3 年以上'],
+    demo:[1,2,2,3,1,2,0,3,2,1,2,3]},
   c_mood:{type:'cloud',label:'文字雲',q:'用一個詞，形容今年做 ICOPE 的感覺',hint:'每人最多 3 個詞，每個詞 8 個字以內',max:3,len:8,
     demo:['忙','充實','追蹤好難','有成就感','長輩很可愛','忙','時間不夠','值得','忙','累但值得','有成就感','找不到人','充實','轉介卡關','值得','忙','溫暖','後測好難','充實']},
   q1:{type:'quiz',label:'搶答 1',q:'115 年基隆市 ICOPE 完成評估人數（截至 12/13）是？',opts:['8,220 人','10,445 人','11,061 人','13,700 人'],ans:2,sec:20,
     ex:'完成 11,061 人，年度目標 10,445 人，完成率 105.9%。13,700 人則是 116 年的新目標。'},
   q2:{type:'quiz',label:'搶答 2',q:'全國初評結果，六力中「異常比例最高」的是哪一項？',opts:['認知','行動','視力','聽力'],ans:2,sec:20,
     ex:'視力異常最多（10.3%），其次聽力（7%）、行動（5.8%）。資料統計至 115 年 10 月 31 日。'},
+  q2b:{type:'quiz',label:'搶答 2-2',q:'那麼，全國初評異常比例「第二高」的是哪一項？',opts:['認知','行動','營養','聽力'],ans:3,sec:20,
+    ex:'聽力，占 7%。第三名是行動（5.8%）。視力和聽力沒有複評，但一樣要依需求介入或協助轉介。'},
+  q2c:{type:'quiz',label:'搶答 2-3',q:'全國初評六力中，異常比例「最低」的是哪一項？',opts:['認知','營養','情緒（憂鬱）','行動'],ans:null,guess:1,sec:20,
+    ex:'國健署說明會只公布了前三名（視力、聽力、行動）。這一題的答案由衛生局夥伴現場公布。'},
+  q2d:{type:'quiz',label:'搶答 2-4',q:'回到基隆：115 年基隆市初評，異常比例最高的是哪一項？',opts:['認知','行動','營養','視力','聽力','情緒（憂鬱）'],ans:null,guess:3,sec:20,
+    ex:'基隆 115 年初評視力異常 448 人、聽力異常 229 人。各項的完整比例由衛生局夥伴現場公布。'},
   q3:{type:'quiz',label:'搶答 3',q:'基隆市 115 年「首次評估率」在第三組六縣市中排第幾？',opts:['第 1 名','第 2 名','第 4 名','第 6 名'],ans:0,sec:20,
     ex:'基隆 66.1%，是第三組最高（第三組平均 57.9%）。找新個案，基隆做得很好。'},
   q4:{type:'quiz',label:'搶答 4',q:'截至 115 年 10 月底，基隆市的「轉介率」大約是多少？',opts:['31.5%','46.4%','59.8%','70%'],ans:0,sec:20,
@@ -302,6 +331,10 @@ const ACTS={
   p_hard:{type:'poll',label:'投票',q:'這些工作裡，哪一項最讓你頭痛？',hint:'最多選 2 項',multi:true,max:2,
     opts:['找到首次評估的長者','讓初評異常的長者完成複評','把複評異常的長者轉介出去','追蹤（電訪／門診確認）','3 至 6 個月後的後測','資料上傳與行政作業'],
     demo:[[2,4],[2,3],[4],[1,2],[2,4],[0,5],[4,5],[2],[3,4],[2,4],[1],[2,5]]},
+  p_conf:{type:'poll',label:'信心指數',q:'116 年全市目標 13,700 人，你的單位有多少信心做到自己的份？',opts:['很有信心','應該可以','有點吃力','很困難，需要幫忙','還不確定會不會參加'],
+    demo:[1,1,2,0,2,1,3,1,2,1,4,2]},
+  p_new:{type:'poll',label:'小調查',q:'這五個改變，哪一個對你的單位影響最大？',opts:['轉介率成為新指標','首評定義變嚴格（門檻 60%）','先簽同意書才能評估','30 日內上傳、每月上限 350 人','社區聯絡員機制'],
+    demo:[0,0,1,3,0,1,0,2,0,3,1,0]},
   q5:{type:'quiz',label:'搶答 5',q:'116 年起，下列哪一項「不計入」轉介率的分子？',opts:['只做衛教指導','轉介到失智共照中心','連結社區據點課程','轉介醫療門診'],ans:0,sec:20,
     ex:'衛教指導與「未轉介」都不計入分子。要有實際的後續處置介入點（醫療、社區資源、長照等）才算。'},
   q6:{type:'quiz',label:'搶答 6',q:'後測要在評估後多久完成？',opts:['1 個月內','1 至 3 個月','3 至 6 個月','6 至 12 個月'],ans:2,sec:20,
@@ -310,8 +343,14 @@ const ACTS={
     ex:'每月上限 350 人。以每案 30 分鐘、每月 176 工時估算的合理服務量。結果要在服務次日起 30 日內上傳，上傳後即鎖定。'},
   q8:{type:'quiz',label:'搶答 8',q:'長者初評只有「視力」異常，接下來應該怎麼做？',opts:['安排視力複評','3 個月後做後測','依需求介入或協助轉介','不需要處理'],ans:2,sec:20,
     ex:'視力、聽力沒有複評及後測，但仍要依需求提供介入或協助轉介，並開立個人介入計畫。'},
+  p_link:{type:'poll',label:'資源盤點',q:'你的單位目前有固定合作、可以轉介的社區資源嗎？',opts:['有，而且常常轉介','有，但很少用到','沒有，很想找到合作對象','不清楚附近有哪些資源'],
+    demo:[1,2,0,3,1,2,3,1,2,0,3,2]},
+  p_fee:{type:'poll',label:'匿名調查',q:'服務費回饋給一線評估人員，你的單位目前的情況是？',hint:'完全匿名',opts:['已經有明確的回饋機制','有回饋，但沒有固定做法','目前沒有','我不清楚'],
+    demo:[1,2,0,3,1,2,1,3,0,2,1,3]},
   b_reassess:{type:'board',label:'議題 1｜留言板',q:'長者初評異常卻沒回來複評，卡在哪裡？你們怎麼解決？',ph:'例如：當天就接著做複評、約下次回診一起做…',
     demo:['初評當天時間不夠，長者趕著回家，約了下次就沒來','我們改成初評異常就當場接著複評，不另外約','家屬陪同的比較會回來，獨居的很難約','跟慢性病回診日綁在一起，藥師先提醒','打電話三次沒接就很難繼續','診所人力只有一位護理師，門診忙就排不進去','用 LINE 提醒回診很有效']},
+  p_time:{type:'poll',label:'議題 2｜小調查',q:'實際做一位長者的初評（含說明與衛教），大約花多久？',opts:['10 分鐘以內','10 至 20 分鐘','20 至 30 分鐘','30 分鐘以上'],
+    demo:[1,1,0,2,1,0,1,2,1,3,0,1]},
   p_abn:{type:'poll',label:'議題 2｜匿名投票',q:'如果一個單位的異常率偏低，你覺得最可能的原因是？',hint:'完全匿名，請依實際經驗選，最多 2 項',multi:true,max:2,
     opts:['來的多是健康、常回診的長者','門診很趕，評估時間不夠','量表操作與判讀還不夠熟','長者聽不清楚或不好意思說實話','擔心異常後續的工作量太大','其他原因'],
     demo:[[0,1],[1],[0,3],[1,4],[0],[2,3],[1,4],[0,1],[3],[1,2],[0,4],[1]]},
@@ -333,7 +372,8 @@ const ACTS={
     demo:['下週開始，初評異常就當場接著複評','把後測到期日寫進行事曆','找附近的據點談合作','跟醫師討論怎麼把異常個案納入看診流程','整理我們自己的轉介資源清單','教同事用 LINE 幫長者註冊']}
 };
 const ACT_IDS=Object.keys(ACTS);
-const QUIZ_IDS=ACT_IDS.filter(k=>ACTS[k].type==='quiz');
+const isQ=t=>t==='quiz'||t==='num';
+const QUIZ_IDS=ACT_IDS.filter(k=>isQ(ACTS[k].type));
 
 /* ---------------- 投影片 ---------------- */
 const SRC1='資料來源：基隆市衛生局 115 年度成果（截至 115.12.13）';
@@ -352,7 +392,9 @@ const DECK=[
    <div class="six"><span>認知</span><span>行動</span><span>營養</span><span>視力</span><span>聽力</span><span>情緒</span></div>`},
  {kind:'join',title:'拿出手機，一起參與',html:''},
  act('p_org'),
- act('c_mood'),
+ act('n1'),act('q_life'),act('n2'),
+ act('c_expect'),
+ act('p_years'),
  {kind:'std',title:'今天怎麼進行',html:`${head('今日流程','兩個小時，我們一起完成三件事')}
    <div class="tl">
     <div class="tlr"><div class="tm">14:00</div><div class="tx">暖身：認識今天在場的夥伴</div></div>
@@ -362,7 +404,8 @@ const DECK=[
     <div class="tlr"><div class="tm">15:40</div><div class="tx">行動：排出優先順序，寫下回去要做的事</div></div>
    </div>`},
  sec('01','回顧 115 年','先別急著看答案。<br>拿起手機，猜猜看我們今年的成績。'),
- act('q1'),act('q2'),act('q3'),act('q4'),
+ act('c_mood'),
+ act('q1'),act('q2'),act('q2b'),act('q2c'),act('q2d'),act('q3'),act('q4'),
  {kind:'leader',title:'第一回合排行榜',sub:'答對又答得快，分數越高'},
  {kind:'std',title:'115 年成果總覽',src:SRC1,html:`${head('115 年成果','目標達成，而且超過了')}
    <div class="body" style="flex-direction:column;gap:24px">
@@ -418,6 +461,7 @@ const DECK=[
      <div class="card" style="flex:1.3"><h3>基隆的長者</h3><p>截至 115 年 11 月底，全市 65 歲以上長者 <b class="gr">83,390 人</b>，占全市人口 23.36%。13,700 人大約是每 6 位長者中的 1 位。</p></div>
     </div>
    </div>`},
+ act('p_conf'),
  {kind:'std',title:'116 年的五個改變',src:SRC3,html:`${head('116 年新制','116 年，有五件事和今年不一樣')}
    <div class="body">
     <div class="col">
@@ -431,8 +475,9 @@ const DECK=[
      <div class="card" style="background:var(--mint);border-color:transparent"><h3>提醒</h3><p>115 年收案的個案，只要符合時程，可以在 116 年完成追蹤或後測並核銷。</p></div>
     </div>
    </div>`},
+ act('p_new'),
  act('q5'),act('q6'),act('q7'),act('q8'),
- {kind:'leader',title:'總排行榜',sub:'八題總分，恭喜前三名'},
+ {kind:'leader',title:'總排行榜',sub:'全部題目總分，恭喜前三名'},
  {kind:'std',title:'轉介到哪裡？誰來幫忙？',src:SRC2,html:`${head('116 年新制','異常之後，可以連結到哪裡？')}
    <div class="body">
     <div class="col" style="flex:1.15">
@@ -451,6 +496,7 @@ const DECK=[
       <li>了解長者的異常面向與實際需求</li><li>和長者討論意願及生活目標</li><li>依個別需求協助媒合資源</li><li>把轉介困難回報給衛生局</li></ul></div>
     </div>
    </div>`},
+ act('p_link'),
  {kind:'std',title:'服務費與獎勵',src:SRC3+'。獎勵條件與核發依正式核定內容辦理',html:`${head('116 年計畫','服務費與獎勵')}
    <div class="body">
     <div class="col" style="flex:1.1">
@@ -469,9 +515,12 @@ const DECK=[
      <div class="card" style="background:#FFF1C9;border-color:transparent"><p>服務費至少 <b class="hl">30%</b> 要回饋給實際執行評估的一線人員，並保留佐證。</p></div>
     </div>
    </div>`},
+ act('p_fee'),
  sec('03','一起想辦法','六個議題，每一個都請你用手機說出想法。<br>沒有標準答案，現場的經驗就是最好的資料。'),
  act('b_reassess',`<div class="card"><h3>現況</h3><p>初評任一異常 1,455 人，其中 <b class="hl">200 人</b>沒有完成複評（複評率 86.25%）。</p></div>
    <div class="card"><h3>提醒</h3><p>116 年起，初評有異常但未完成複評者，<b class="hl">不計入服務人數</b>，也不計入首評。</p></div>`),
+ act('p_time',`<div class="card"><h3>參考</h3><p>國健署估算合理服務量時，以每位長者 <b class="hl">30 分鐘</b>計算。</p></div>
+   <div class="card"><h3>想一想</h3><p>時間夠不夠，會直接影響問得仔不仔細、異常找不找得到。</p></div>`),
  act('p_abn',`<div class="card"><h3>為什麼談這個</h3><p>全國初評任一異常約 <b class="hl">25.5%</b>。異常率太高或太低，都是國健署挑選訪查機構的條件。</p></div>
    <div class="card"><h3>國健署訪查建議</h3><ul><li>加強標準化操作訓練，提升異常辨識</li><li>擴大收案來源，主動發掘高齡與高風險長者</li><li>提高醫師參與度</li></ul></div>`),
  act('c_source',`<div class="card"><h3>116 年門檻</h3><p>首評率 ≥ 60%，約要找到 <b class="hl">8,220 位</b>過去六年沒做過的長者。</p></div>
@@ -581,7 +630,7 @@ function go(i,force){
 }
 function advance(){
   const id=curAct();
-  if(id&&ACTS[id].type==='quiz'){const d=D(id);
+  if(id&&isQ(ACTS[id].type)){const d=D(id);
     if(d.phase==='idle'){startQuiz(id);return;}
     if(d.phase==='open'){reveal(id);return;}}
   go(S.i+1);
@@ -652,6 +701,8 @@ function handle(pid,d){
   else if(d.t==='post'&&A.type==='board'){const text=String(d.text||'').trim().slice(0,120);if(!text)return;
     if(pid!=='_host'&&dat.posts.filter(x=>x.pid===pid).length>=6)return;dat.posts.push({id:uid(),pid,text,likes:[],ts:Date.now()});}
   else if(d.t==='like'&&A.type==='board'){const p=dat.posts.find(x=>x.id===d.id);if(!p)return;const k=p.likes.indexOf(pid);k<0?p.likes.push(pid):p.likes.splice(k,1);}
+  else if(d.t==='num'&&A.type==='num'){if(dat.phase!=='open'||dat.answers[pid])return;const v=Math.round(Number(d.v));if(!Number.isFinite(v)||v<A.min||v>A.max)return;
+    dat.answers[pid]={v,ms:Date.now()-dat.start};renderCurrent();sendState(pid);save();return;}
   else if(d.t==='quiz'&&A.type==='quiz'){if(dat.phase!=='open'||dat.answers[pid])return;const i=Number(d.i);if(!(i>=0&&i<A.opts.length))return;
     dat.answers[pid]={i,ms:Date.now()-dat.start};
     renderCurrent();sendState(pid);save();
@@ -670,8 +721,10 @@ function stateFor(pid){
   if(A.type==='poll')o.mine=d.votes[pid]||[];
   else if(A.type==='cloud')o.mine=d.words.filter(w=>w.pid===pid).map(w=>w.w);
   else if(A.type==='board')o.posts=sortPosts(d.posts).map(p=>({id:p.id,text:p.text,n:p.likes.length,me:p.likes.includes(pid),own:p.pid===pid}));
+  else if(A.type==='num'){o.act.unit=A.unit;o.act.min=A.min;o.act.max=A.max;o.phase=d.phase;o.left=d.phase==='open'?Math.max(0,A.sec*1000-(Date.now()-d.start)):0;const m=d.answers[pid];o.mine=m?m.v:null;
+    if(d.phase==='reveal'){o.res={ans:d.ans,pts:d.pts[pid]||0,ex:A.ex};o.score=score(pid);const r=ranking();o.rank=r.findIndex(x=>x.pid===pid)+1;o.of=r.length;}}
   else{o.phase=d.phase;o.left=d.phase==='open'?Math.max(0,A.sec*1000-(Date.now()-d.start)):0;const m=d.answers[pid];o.mine=m?m.i:null;
-    if(d.phase==='reveal'){o.res={ans:A.ans,ok:!!m&&m.i===A.ans,pts:d.pts[pid]||0,ex:A.ex};o.score=score(pid);const r=ranking();o.rank=r.findIndex(x=>x.pid===pid)+1;o.of=r.length;}}
+    if(d.phase==='reveal'){const AN=d.ans!=null?d.ans:A.ans;o.res={ans:AN,ok:!!m&&m.i===AN,pts:d.pts[pid]||0,ex:A.ex};o.score=score(pid);const r=ranking();o.rank=r.findIndex(x=>x.pid===pid)+1;o.of=r.length;}}
   return o;
 }
 function sendState(pid){const c=conns.get(pid);if(c&&c.open){try{c.send(stateFor(pid))}catch(e){}}}
@@ -683,10 +736,17 @@ function updCount(){const n=conns.size;$('#cnt').textContent=n;$('#netDot').clas
 
 /* ---- 搶答流程 ---- */
 function startQuiz(id){const d=D(id);d.phase='open';d.start=Date.now();d.answers={};d.pts={};renderCurrent();broadcast();save();}
-function reveal(id){const A=ACTS[id],d=D(id);if(d.phase==='reveal')return;d.phase='reveal';d.pts={};
-  Object.entries(d.answers).forEach(([pid,a])=>{if(a.i===A.ans)d.pts[pid]=Math.round(1000-500*Math.min(1,a.ms/(A.sec*1000)));});
+function reveal(id){const A=ACTS[id],d=D(id);if(d.phase==='reveal')return;
+  if(A.type==='num'){let ans=A.ans;
+    if(ans==null){if(IS_DEMO)ans=A.guess;else{d.start=Date.now()-A.sec*1000+600000;const v=prompt('請輸入正確答案（'+A.unit+'）：',d.ans!=null?d.ans:'');const n=Math.round(Number(v));if(v===null||v.trim()===''||!Number.isFinite(n)){toast('還沒輸入答案，按空白鍵可再次揭曉');renderCurrent();return;}ans=n;}}
+    d.ans=ans;d.phase='reveal';d.pts={};Object.entries(d.answers).forEach(([pid,a])=>{const pt=Math.round(1000*Math.max(0,1-Math.abs(a.v-ans)/A.range));if(pt>0)d.pts[pid]=pt;});
+    renderCurrent();broadcast();save();return;}
+  let AN=A.ans;
+  if(AN==null){if(IS_DEMO)AN=A.guess;else{d.start=Date.now()-A.sec*1000+600000;const L='ABCDEF'.slice(0,A.opts.length);const v=prompt('請輸入正確答案的代號（'+L.split('').join('／')+'）：\n'+A.opts.map((o,i)=>L[i]+'. '+o).join('\n'),d.ans!=null?L[d.ans]:'');const k=v==null?-1:L.indexOf(v.trim().toUpperCase());if(k<0){toast('還沒輸入答案，按空白鍵可再次揭曉');renderCurrent();return;}AN=k;}}
+  d.ans=AN;d.phase='reveal';d.pts={};
+  Object.entries(d.answers).forEach(([pid,a])=>{if(a.i===AN)d.pts[pid]=Math.round(1000-500*Math.min(1,a.ms/(A.sec*1000)));});
   renderCurrent();broadcast();save();}
-function tick(){const id=curAct();if(!id||ACTS[id].type!=='quiz')return;const d=D(id);if(d.phase!=='open')return;
+function tick(){const id=curAct();if(!id||!isQ(ACTS[id].type))return;const d=D(id);if(d.phase!=='open')return;
   const left=ACTS[id].sec*1000-(Date.now()-d.start);const t=$(`#res-${id} .timer`);
   if(t){const s=Math.max(0,Math.ceil(left/1000));t.textContent=s;t.classList.toggle('low',s<=5);}
   if(left<=0)reveal(id);}
@@ -707,7 +767,7 @@ function updMeta(id){const m=$(`#res-${id} .resMeta`);if(!m)return;const A=ACTS[
 function renderAct(id){
   const A=ACTS[id],d=D(id),el=$('#res-'+id);if(!el)return;
   let h='<div class="resMeta"></div>';
-  if(hideRes&&A.type!=='quiz')h+=emptyBox('結果先保密，作答完再揭曉（按 H 顯示）');
+  if(hideRes&&!isQ(A.type))h+=emptyBox('結果先保密，作答完再揭曉（按 H 顯示）');
   else if(A.type==='poll'){
     const cnt=A.opts.map(()=>0);Object.values(d.votes).forEach(v=>v.forEach(i=>cnt[i]++));
     const n=Object.keys(d.votes).length,mx=Math.max(1,...cnt),top=Math.max(...cnt);
@@ -725,19 +785,30 @@ function renderAct(id){
     if(!d.posts.length)h+=emptyBox('等大家留言，貼紙會出現在這裡');
     else{const ps=sortPosts(d.posts).slice(0,36),n=ps.length,top=ps[0].likes.length;
       h+=`<div class="board ${n<=4?'c2':n>18?'c4':''} ${n>20?'s3':n>9?'s2':''}">`+ps.map(p=>`<div class="post ${top>1&&p.likes.length===top?'hotp':''}" data-id="${p.id}">${esc(p.text)}<div class="pm"><span>${p.pid==='_host'?'現場':''}</span><span class="lk">${p.likes.length?'👍 '+p.likes.length:''}</span></div></div>`).join('')+'</div>';}
+  }else if(A.type==='num'){
+    const vs=Object.entries(d.answers).map(([pid,a])=>({pid,v:a.v})),n=vs.length;
+    if(d.phase==='reveal'){const ans=d.ans;vs.sort((a,b)=>Math.abs(a.v-ans)-Math.abs(b.v-ans));const best=vs[0];const avg=n?Math.round(vs.reduce((s,x)=>s+x.v,0)/n):0;
+      const chips=[...vs].sort((a,b)=>a.v-b.v).slice(0,60).map(x=>`<span class="${best&&x.v===best.v?'hit':''}">${x.v}</span>`).join('');
+      h+=`<div class="numRev"><div class="numAns"><small>答案</small>${ans.toLocaleString()}<i>${esc(A.unit)}</i></div>
+        <div class="numSide">${n?`<div class="numStat"><b>${esc(pname(best.pid))}</b>最接近，猜 ${best.v.toLocaleString()} ${esc(A.unit)}</div><div class="numStat">大家平均猜 <b>${avg.toLocaleString()}</b> ${esc(A.unit)}，最低 ${Math.min(...vs.map(x=>x.v)).toLocaleString()}、最高 ${Math.max(...vs.map(x=>x.v)).toLocaleString()}</div><div class="numChips">${chips}</div>`:'<div class="numStat">沒有人作答</div>'}</div></div>
+        <div class="quizBar"><div class="quizInfo ex">${esc(A.ex)}</div></div>`;
+    }else{
+      h+=`<div class="numRev"><div class="numAns q">？<i>${esc(A.unit)}</i></div><div class="numSide"><div class="numStat">在手機上輸入你猜的數字，越接近分數越高。</div>${d.phase==='open'?`<div class="numStat">已作答 <b>${n}</b>／${conns.size} 人</div>`:''}</div></div>
+        <div class="quizBar">${d.phase==='idle'?`<button class="go" data-go-quiz>開始作答（空白鍵）</button><div class="quizInfo">限時 ${A.sec} 秒</div>`:`<div class="timer">${A.sec}</div><div class="quizInfo">時間到或再按一次空白鍵就揭曉</div>`}</div>`;
+    }
   }else{
     const cnt=A.opts.map(()=>0);Object.values(d.answers).forEach(a=>cnt[a.i]++);
-    const rev=d.phase==='reveal';
-    h+=`<div class="quizGrid ${rev?'rev':''}">`+A.opts.map((o,i)=>`<div class="qopt q${i} ${rev&&i===A.ans?'right':''}"><span class="k">${'ABCD'[i]}</span><span>${esc(o)}</span>${rev?`<span class="c">${cnt[i]} 人</span>`:''}</div>`).join('')+'</div>';
+    const rev=d.phase==='reveal',AN=d.ans!=null?d.ans:A.ans;
+    h+=`<div class="quizGrid ${rev?'rev':''} ${A.opts.length>4?'six':''}">`+A.opts.map((o,i)=>`<div class="qopt q${i} ${rev&&i===AN?'right':''}"><span class="k">${'ABCDEF'[i]}</span><span>${esc(o)}</span>${rev?`<span class="c">${cnt[i]} 人</span>`:''}</div>`).join('')+'</div>';
     h+='<div class="quizBar">'+(d.phase==='idle'?`<button class="go" data-go-quiz>開始作答（空白鍵）</button><div class="quizInfo">限時 ${A.sec} 秒，答對而且答得快，分數越高。</div>`
       :d.phase==='open'?`<div class="timer">${A.sec}</div><div class="quizInfo">請在手機上作答　已作答 ${Object.keys(d.answers).length}／${conns.size} 人</div>`
-      :`<div class="quizInfo ex"><b>答對 ${cnt[A.ans]}／${Object.keys(d.answers).length} 人。</b>${esc(A.ex)}</div>`)+'</div>';
+      :`<div class="quizInfo ex"><b>答對 ${cnt[AN]}／${Object.keys(d.answers).length} 人。</b>${esc(A.ex)}</div>`)+'</div>';
   }
   el.innerHTML=h;updMeta(id);
   if(A.type==='poll'&&!hideRes){el.dataset.drawn=1;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.bf',el).forEach(b=>b.style.width=b.dataset.w+'%')));}
 }
 const sortPosts=ps=>[...ps].sort((a,b)=>b.likes.length-a.likes.length||a.ts-b.ts);
-function renderLeader(i){const r=ranking().slice(0,8),el=$('#lead-'+i);
+function renderLeader(i){const r=ranking().slice(0,7),el=$('#lead-'+i);
   el.innerHTML=r.length?r.map((x,k)=>`<div class="lrow" style="animation-delay:${(r.length-k)*.12}s"><span class="r">${k+1}</span><span>${esc(x.name)}</span><span class="s">${x.s.toLocaleString()}</span></div>`).join(''):emptyBox('還沒有人得分');}
 function pollTop(id,k){const A=ACTS[id],d=D(id),cnt=A.opts.map(()=>0);Object.values(d.votes).forEach(v=>v.forEach(i=>cnt[i]++));
   return A.opts.map((o,i)=>({o,c:cnt[i]})).sort((a,b)=>b.c-a.c).filter(x=>x.c>0).slice(0,k);}
@@ -757,7 +828,8 @@ function exportMD(){
     if(A.type==='poll'){const cnt=A.opts.map(()=>0);Object.values(d.votes).forEach(v=>v.forEach(i=>cnt[i]++));const n=Object.keys(d.votes).length;md+=`投票人數：${n}\n\n`;A.opts.forEach((o,i)=>md+=`- ${o}：${cnt[i]} 票${n?`（${Math.round(cnt[i]/n*100)}%）`:''}\n`);}
     else if(A.type==='cloud'){const m=new Map();d.words.forEach(x=>m.set(x.w,(m.get(x.w)||0)+1));[...m.entries()].sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>md+=`- ${w}${c>1?` ×${c}`:''}\n`);if(!m.size)md+='（無）\n';}
     else if(A.type==='board'){sortPosts(d.posts).forEach(p=>md+=`- ${p.text.replace(/\n/g,' ')}${p.likes.length?`（讚 ${p.likes.length}）`:''}\n`);if(!d.posts.length)md+='（無）\n';}
-    else{const cnt=A.opts.map(()=>0);Object.values(d.answers).forEach(a=>cnt[a.i]++);const n=Object.keys(d.answers).length;md+=`作答 ${n} 人，答對 ${cnt[A.ans]} 人${n?`（${Math.round(cnt[A.ans]/n*100)}%）`:''}。正確答案：${A.opts[A.ans]}\n`;}
+    else if(A.type==='num'){const vs=Object.values(d.answers).map(a=>a.v).sort((a,b)=>a-b);md+=`答案：${d.ans!=null?d.ans:'（未公布）'} ${A.unit}。作答 ${vs.length} 人${vs.length?`，平均 ${Math.round(vs.reduce((s,x)=>s+x,0)/vs.length)}，猜測：${vs.join('、')}`:''}\n`;}
+    else{const cnt=A.opts.map(()=>0);Object.values(d.answers).forEach(a=>cnt[a.i]++);const n=Object.keys(d.answers).length;const AN=d.ans!=null?d.ans:A.ans;md+=AN==null?`作答 ${n} 人（答案未公布）。${A.opts.map((o,i)=>o+' '+cnt[i]+' 人').join('、')}\n`:`作答 ${n} 人，答對 ${cnt[AN]} 人${n?`（${Math.round(cnt[AN]/n*100)}%）`:''}。正確答案：${A.opts[AN]}。${A.opts.map((o,i)=>o+' '+cnt[i]+' 人').join('、')}\n`;}
   });
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download='基隆ICOPE共識會議_互動紀錄.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('已下載互動紀錄');
 }
@@ -772,7 +844,8 @@ function demoTick(){
   else if(A.type==='cloud'){if(d.words.length<A.demo.length){d.words.push({pid:'demo'+(d.words.length%12),w:A.demo[d.words.length]});renderCurrent();}}
   else if(A.type==='board'){if(d.posts.length<A.demo.length)d.posts.push({id:uid(),pid:p,text:A.demo[d.posts.length],likes:[],ts:Date.now()});
     else{const x=d.posts[Math.floor(Math.random()*d.posts.length)];if(x.likes.length<7&&!x.likes.includes(p))x.likes.push(p);}renderCurrent();}
-  else if(d.phase==='open'&&!d.answers[p]){d.answers[p]={i:Math.random()<.6?A.ans:Math.floor(Math.random()*4),ms:Date.now()-d.start};renderCurrent();}
+  else if(A.type==='num'){if(d.phase==='open'&&!d.answers[p]){const c=A.ans!=null?A.ans:A.guess;d.answers[p]={v:Math.max(A.min,Math.round(c*(.5+Math.random()*1.1))),ms:Date.now()-d.start};renderCurrent();}}
+  else if(d.phase==='open'&&!d.answers[p]){d.answers[p]={i:Math.random()<.6?(A.ans!=null?A.ans:A.guess):Math.floor(Math.random()*A.opts.length),ms:Date.now()-d.start};renderCurrent();}
 }
 
 /* =====================================================================
@@ -828,6 +901,8 @@ function onPhoneClick(e){
   else if(a==='word'){const el=$('#w'),v=el.value.trim();if(!v)return;if(sendC({t:'word',a:A.id,w:v})){C.st.mine.push(v.slice(0,A.len||10));C.key='';renderPhone();}}
   else if(a==='post'){const el=$('#tx'),v=el.value.trim();if(!v)return;if(sendC({t:'post',a:A.id,text:v})){el.value='';const o=$('#posted');o.classList.remove('hidden');setTimeout(()=>o.classList.add('hidden'),2500);}}
   else if(a==='like'){sendC({t:'like',a:A.id,id:b.dataset.id});}
+  else if(a==='num'){if(st.mine!=null||st.phase!=='open')return;const v=Math.round(Number($('#nv').value));if($('#nv').value.trim()===''||!Number.isFinite(v)||v<A.min||v>A.max){$('#nerr').textContent=`請輸入 ${A.min} 到 ${A.max} 之間的數字`;return;}
+    if(sendC({t:'num',a:A.id,v})){C.st.mine=v;C.key='';renderPhone();}}
   else if(a==='ans'){if(st.mine!=null||st.phase!=='open')return;sendC({t:'quiz',a:A.id,i:+b.dataset.i});C.st.mine=+b.dataset.i;C.key='';renderPhone();if(navigator.vibrate)navigator.vibrate(30);}
 }
 function renderPhone(){
@@ -863,11 +938,17 @@ function renderPhone(){
       <textarea class="txt-in" id="tx" maxlength="120" placeholder="${esc(A.ph||'寫下你的想法')}"></textarea><button class="btn c" data-a="post">貼到大螢幕（匿名）</button>
       <div class="okmsg hidden" id="posted">已貼上，可以再寫一則</div></div>
       <div class="pc"><h2 style="font-size:18px">大家的留言　<span style="font-size:13px;color:var(--soft);font-family:var(--sans)">認同就按讚</span></h2><div id="posts">${postsHTML(st)}</div></div>`;
+  }else if(A.type==='num'){
+    if(st.phase==='idle')h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><div class="big"><div class="e">🔢</div><div class="h">準備猜數字</div><div class="d">題目在大螢幕上，主持人按下開始後就可以輸入</div></div></div>`;
+    else if(st.phase==='open')h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><span class="cd" id="cd"></span><h2>${esc(A.q)}</h2>
+      ${st.mine==null?`<input class="pin-in" id="nv" inputmode="numeric" pattern="[0-9]*" placeholder="輸入數字" style="letter-spacing:.05em"><p class="note" id="nerr" style="color:var(--coral)"></p><button class="btn c" data-a="num">送出（${esc(A.unit)}）</button>`:`<div class="big"><div class="h">${st.mine.toLocaleString()} ${esc(A.unit)}</div></div><div class="okmsg">已送出，等待揭曉</div>`}</div>`;
+    else{const r=st.res,df=st.mine==null?null:Math.abs(st.mine-r.ans);h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><div class="big"><div class="e">${df===0?'🎯':df==null?'⌛':r.pts>=600?'🎉':'💪'}</div><div class="h">${df==null?'沒有作答':df===0?'完全命中　＋'+r.pts:'差 '+df.toLocaleString()+' '+esc(A.unit)+(r.pts?'　＋'+r.pts:'')}</div>
+      <div class="d">答案：<b>${r.ans.toLocaleString()} ${esc(A.unit)}</b>${st.mine!=null?'（你猜 '+st.mine.toLocaleString()+'）':''}<br>${esc(r.ex)}</div></div><div class="okmsg">總分 ${(st.score||0).toLocaleString()} 分${st.rank?`　第 ${st.rank} 名`:''}</div></div>`;}
   }else{ // quiz
-    const col=['#D6492A','#2F6FA8','#C88A12','#1C7C6E'];
+    const col=['#D6492A','#2F6FA8','#C88A12','#1C7C6E','#7A4E8C','#4B5E6B'];
     if(st.phase==='idle')h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><div class="big"><div class="e">⏱️</div><div class="h">準備搶答</div><div class="d">題目在大螢幕上，主持人按下開始後，這裡會出現選項</div></div></div>`;
     else if(st.phase==='open')h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><span class="cd" id="cd"></span><h2>${esc(A.q)}</h2>
-      ${A.opts.map((o,i)=>`<button class="qb ${st.mine!=null?(st.mine===i?'pick':'dim'):''}" style="background:${col[i]}" data-a="ans" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}
+      ${A.opts.map((o,i)=>`<button class="qb ${st.mine!=null?(st.mine===i?'pick':'dim'):''}" style="background:${col[i]}" data-a="ans" data-i="${i}"><span class="k">${'ABCDEF'[i]}</span>${esc(o)}</button>`).join('')}
       ${st.mine!=null?'<div class="okmsg">已作答，等待揭曉</div>':''}</div>`;
     else{const r=st.res;h+=`<div class="pc"><span class="pb">${esc(A.label)}</span><div class="big"><div class="e">${r.ok?'🎉':st.mine==null?'⌛':'💪'}</div><div class="h">${r.ok?'答對了　＋'+r.pts:st.mine==null?'沒有作答':'差一點'}</div>
       <div class="d">正確答案：<b>${esc(A.opts[r.ans])}</b><br>${esc(r.ex)}</div></div><div class="okmsg">總分 ${(st.score||0).toLocaleString()} 分${st.rank?`　第 ${st.rank} 名`:''}</div></div>`;}
