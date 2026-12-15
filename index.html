@@ -216,6 +216,16 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .tlr .tx small{display:block;font-size:21px;color:var(--soft);font-weight:500;margin-top:2px}
 .tlr:nth-child(4) .tx{border-left-color:var(--coral)} .tlr:nth-child(5) .tx{border-left-color:var(--gold)}
 
+/* 借鏡表 */
+.bench{display:grid;grid-template-columns:1.05fr .7fr 1.35fr 1.45fr;column-gap:14px;row-gap:0;align-items:center}
+.bench>div{padding:13px 4px;border-bottom:1.5px solid var(--line);font-size:23px}
+.bench .bh{font-size:19px;font-weight:900;color:var(--soft);padding:4px 4px 10px}
+.bench .bl{font-weight:900}
+.bench .bv{font-family:var(--serif);font-size:31px;font-weight:900}
+.bench .bo b{font-family:var(--serif);font-size:26px}
+.rng{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
+.rng b{font-family:var(--serif);font-size:46px;font-weight:900}.rng b.gr{color:var(--teal)}
+.rng span{font-size:19px;color:var(--soft);font-weight:700}.rng i{font-style:normal;font-size:28px;color:var(--soft);margin:0 8px}
 /* 延伸學習 */
 .ytg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .ytc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;min-height:128px}
@@ -364,6 +374,12 @@ const ACTS={
     ex:'基隆 66.1%，是第三組最高（第三組平均 57.9%）。找新個案，基隆做得很好。'},
   q4:{type:'quiz',label:'搶答 4',q:'截至 115 年 10 月底，基隆市的「轉介率」大約是多少？',opts:['31.5%','46.4%','59.8%','70%'],ans:0,sec:20,
     ex:'基隆 31.5%，第三組平均 46.4%。116 年轉介率列為新指標，滿分門檻是 70%，這是今天要一起想辦法的重點。'},
+  p_self:{type:'poll',label:'匿名自評',q:'你估計自己機構今年的「初評異常率」，大約落在哪裡？',hint:'匿名。不知道也沒關係，這正是今天要帶回去查的',
+    opts:['5% 以下','5–15%','15–30%','30% 以上','沒看過這個數字'],demo:[4,1,0,4,1,2,4,0,1,4,3,1]},
+  b_bench:{type:'board',label:'互相借鏡｜留言板',q:'你看過其他縣市、其他院所，哪一個做法值得基隆學？',ph:'例如：某縣市拿報告當天排複評、某院所用 LINE 群組提醒後測…'},
+  n3:{type:'num',label:'猜數字',q:'基隆市有 129 家診所。今年參與 ICOPE 的診所有幾家？',unit:'家',min:0,max:129,sec:25,ans:14,range:30,
+    ex:'14 家，大約每 9 家有 1 家（診所涵蓋率在全國排第二）。今年 31 家機構：6 家醫院、14 家診所、4 家藥局、7 區衛生所。116 年要到 35 家。'},
+  b_keep:{type:'board',label:'延續｜留言板',q:'今年你們做得不錯、116 年想繼續做下去的一件事是？',ph:'例如：固定每週三下午做 ICOPE、和據點合作收案…'},
   p_gap:{type:'poll',label:'直覺投票',q:'量達標了，六力異常率卻都比全國低。你的第一個直覺是？',hint:'匿名，選一個最接近的',
     opts:['基隆的長者真的比較健康','來做評估的，多半是比較健康的長者','我們問得、測得還不夠仔細','門診太趕，沒有時間好好做','還看不出來，需要更多資料'],
     demo:[1,1,2,3,1,2,4,1,3,2,1,0]},
@@ -506,6 +522,21 @@ const DECK=[
     </div>
    </div>`},
  act('p_gap'),
+ {kind:'std',title:'同一個城市，機構之間差很多',src:SRC1+'。機構名稱不列出',html:`${head('115 年成果','同一個城市，31 家機構之間差很多','不點名。這些差距，就是我們互相學習的空間。')}
+   <div class="body" style="flex-direction:column;gap:16px;margin-top:20px">
+    <div style="display:flex;gap:16px">
+     <div class="card" style="flex:1;padding:20px 26px"><h3>首次評估率</h3><p class="rng"><b class="gr">86.9%</b><span>最高</span><i>↔</i><b class="hl">25%</b><span>最低</span></p><p style="font-size:21.5px">有人幾乎都是新的長者，有人四位裡只有一位是新的。</p></div>
+     <div class="card" style="flex:1;padding:20px 26px"><h3>複評率</h3><p class="rng"><b class="gr">100%</b><span>13 家</span><i>↔</i><b class="hl">0%</b><span>也有機構</span></p><p style="font-size:21.5px">四成的機構全部做到複評，也有機構的異常個案完全沒複評。</p></div>
+     <div class="card" style="flex:1;padding:20px 26px"><h3>初評異常率</h3><p class="rng"><b class="hl">70%</b><span>最高</span><i>↔</i><b class="hl">0%</b><span>3 家</span></p><p style="font-size:21.5px">有機構十位裡七位異常，也有 3 家整年沒有任何異常個案。</p></div>
+    </div>
+    <div style="display:flex;gap:16px">
+     <div class="card" style="flex:1.2;padding:16px 26px;background:#FFF1C9;border-color:transparent"><h3 style="font-size:24px">只有視力、聽力異常的 643 人</h3><p style="font-size:22px">有開介入計畫的 610 人（94.9%），但追蹤完成率 <b class="hl">72%</b>；複評異常的那一群是 92.9%。人數最多的異常，後續最容易沒下文。</p></div>
+     <div class="card" style="flex:1;padding:16px 26px;background:var(--teal-d);border-color:transparent"><h3 style="font-size:24px;color:var(--gold)">想一想</h3><p style="font-size:22px;color:#fff">太高和太低都值得回頭看：收案對象不同？問法不同？還是判定標準不同？</p></div>
+    </div>
+   </div>`},
+ act('p_self',`<div class="card"><h3>參考</h3><p>10 月底，基隆六力各項異常率 0.3%–5.5%，全國任一項異常約 25.5%。</p></div>
+   <div class="card"><h3>回去可以查</h3><p>系統裡看得到自己機構的評估量與各項異常人數。</p></div>`),
+
  {kind:'std',title:'基隆在全國的位置',src:SRC2+'；116 門檻為第三組滿分標準',html:`${head('115 年成果','和 116 年的滿分門檻相比，我們在哪裡？')}
    <div class="body" style="flex-direction:column;gap:0;margin-top:26px">
     <div class="ind">
@@ -520,6 +551,17 @@ const DECK=[
     <div class="legend"><span><i style="width:34px;height:16px;background:var(--teal);border-radius:4px"></i>基隆，已達門檻</span><span><i style="width:34px;height:16px;background:var(--coral);border-radius:4px"></i>基隆，尚未達門檻</span><span><i style="width:0;height:22px;border-left:4px dotted #56707A"></i>第三組平均</span><span><i style="width:5px;height:22px;background:var(--ink);border-radius:3px"></i>116 年滿分門檻</span></div>
     <p class="sub" style="font-size:23px;margin-top:14px">這是 10 月底的全國比較數字。到 12 月 13 日，基隆的追蹤已到 92.9%、後測 67.9%，年底衝刺很有成效；<b class="hl">轉介率</b>是 116 年新增指標，也是差距最大的一項。</p>
    </div>`},
+ {kind:'std',title:'向其他縣市借鏡：誰做得好',src:SRC2+'；複評率取自同份簡報的縣市統計表',html:`${head('115 年成果','向其他縣市借鏡：每一項，都有人做得到','10 月底的全國數字。紅字是基隆要追的，綠字是基隆領先的。')}
+   <div class="body" style="margin-top:18px;gap:22px">
+    <div class="card" style="flex:1.75;padding:18px 26px"><div class="bench"><div class="bh">指標</div><div class="bh">基隆</div><div class="bh">全國最高</div><div class="bh">同組（第三組）最高</div><div class="bl">複評率</div><div class="bv" style="color:var(--coral)">82.7%</div><div class="bo"><b>100%</b>　澎湖、金門</div><div class="bo"><b>99.1%</b>　嘉義市</div><div class="bl">轉介率</div><div class="bv" style="color:var(--coral)">31.5%</div><div class="bo"><b>87.6%</b>　高雄市</div><div class="bo"><b>69.6%</b>　宜蘭縣</div><div class="bl">追蹤完成率</div><div class="bv" style="color:var(--coral)">70.9%</div><div class="bo"><b>97.7%</b>　澎湖縣</div><div class="bo"><b>90.0%</b>　嘉義市</div><div class="bl">後測完成率</div><div class="bv" style="color:var(--coral)">36.1%</div><div class="bo"><b>89.5%</b>　澎湖縣</div><div class="bo"><b>57.5%</b>　嘉義縣</div><div class="bl">首次評估率</div><div class="bv" style="color:var(--teal)">66.1%</div><div class="bo"><b>67.4%</b>　新北市</div><div class="bo"><b>66.1%</b>　基隆第一</div><div class="bl">診所涵蓋率</div><div class="bv" style="color:var(--teal)">11.5%</div><div class="bo"><b>15.8%</b>　彰化縣</div><div class="bo"><b>11.5%</b>　基隆第一</div></div></div>
+    <div class="col" style="flex:1;gap:14px">
+     <div class="card" style="background:var(--mint);border-color:transparent;padding:16px 24px"><h3 style="color:var(--teal-d)">基隆的強項</h3><p style="font-size:22px">首次評估率、診所涵蓋率都是<b>全國第二</b>：找得到新的長者，也有診所願意做。</p></div>
+     <div class="card" style="background:#FBE3DB;border-color:transparent;padding:16px 24px"><h3>基隆要追的</h3><p style="font-size:22px">複評、轉介、追蹤、後測，也就是<b class="hl">找到異常之後的每一步</b>。到 12 月 13 日，追蹤已到 92.9%、後測 67.9%，進步很多。</p></div>
+     <div class="card" style="padding:16px 24px"><h3>想一想</h3><p style="font-size:22px">同組的宜蘭、嘉義，人口規模和我們相近。他們怎麼做到的？</p></div>
+    </div>
+   </div>`},
+ act('b_bench',`<div class="card"><h3>數字只說了結果</h3><p>各縣市實際怎麼做，國健署的資料沒有寫。<b class="hl">在場有人知道的，請寫下來。</b></p></div>
+   <div class="card"><h3>提醒</h3><p>院所之間的好做法也算，不一定要是其他縣市。</p></div>`),
  act('p_hard'),
  sec('02','前瞻 116 年','目標變多了，規則也有幾個地方不一樣。<br>先看重點，再用搶答確認大家都接收到。'),
  {kind:'std',title:'116 年的目標',src:SRC3,html:`${head('116 年計畫','116 年，基隆要一起完成的事')}
@@ -535,11 +577,12 @@ const DECK=[
      <div class="card" style="flex:1.3"><h3>基隆的長者</h3><p>截至 115 年 11 月底，全市 65 歲以上長者 <b class="gr">83,390 人</b>，占全市人口 23.36%。13,700 人大約是每 6 位長者中的 1 位。</p></div>
     </div>
    </div>`},
+ act('n3'),
  act('p_conf'),
  {kind:'std',title:'116 年的五個改變',src:SRC3,html:`${head('116 年新制','116 年，有五件事和今年不一樣')}
    <div class="body">
     <div class="col">
-     <div class="card"><h3>1　轉介率成為新指標</h3><p>複評異常的長者（不含視力、聽力），要真的連結到後續處置的單位並登錄，才算轉介。<b class="hl">只做衛教指導、未轉介都不算。</b></p></div>
+     <div class="card"><h3>1　轉介率成為新指標</h3><p>複評異常（不含視力、聽力）要連結到後續處置單位並登錄。<b class="hl">只做衛教、未轉介不算。</b></p></div>
      <div class="card"><h3>2　首評的定義變嚴格</h3><p>110 至 115 年都沒做過才算首評，滿分門檻從 40% 提高到 <b class="hl">60%</b>。首評每案另加 50 元。</p></div>
      <div class="card"><h3>3　先簽同意書才能評估</h3><p>新增個人資料告知事項暨同意書，長者同意後才進行評估。</p></div>
     </div>
@@ -699,6 +742,8 @@ const DECK=[
    <div class="card"><h3>請幫忙</h3><p>看到認同的留言就按讚，讓最需要的事浮上來。</p></div>`),
  act('p_course'),act('p_form'),act('b_course'),
  act('p_prio'),
+ act('b_keep',`<div class="card"><h3>不是只有要改的</h3><p>首評率全國第二、介入計畫開立 95%、後測從 10 月的 36% 追到 68%。<b class="hl">這些是大家今年做出來的。</b></p></div>
+   <div class="card"><h3>請幫忙</h3><p>寫下你們的做法，讓其他機構可以直接學。</p></div>`),
  act('b_act'),
  {kind:'summary',title:'今天的共識'},
  {kind:'std',title:'116 年行事曆與提醒',src:SRC3+'。日期以衛生局正式通知為準',html:`${head('帶回去','116 年重要時程')}
