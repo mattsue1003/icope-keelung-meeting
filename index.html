@@ -220,7 +220,13 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .ytg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .ytc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;min-height:128px}
 .ytc b{font-family:var(--serif);font-size:27px;color:var(--coral);margin-bottom:2px}
-.ytc span{font-size:21px;font-weight:700;line-height:1.4;color:#2B4650}
+.ytc span,.ytc a{font-size:21px;font-weight:700;line-height:1.4;color:#2B4650}
+a.lk{color:var(--teal-d);font-weight:900;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+a.lk:hover,.ytc a:hover{color:var(--coral)}
+.ytc a{text-decoration:underline;text-decoration-color:#B9C8C4;text-underline-offset:4px}
+a.lkbtn{display:inline-block;margin-top:18px;padding:13px 30px;border-radius:999px;background:var(--coral);color:#fff;font-size:25px;font-weight:900;text-decoration:none}
+a.lkbtn:hover{filter:brightness(1.08)}
+a.qrlk{display:block;line-height:0}
 /* 對話框 */
 #modal{position:fixed;inset:0;background:rgba(11,29,34,.6);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
 .mbox{background:var(--card);border-radius:20px;padding:26px 28px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -759,6 +765,7 @@ function hostInit(){
   $('#bar').addEventListener('click',e=>{const a=e.target.dataset.a;if(a)cmd(a);});
   document.addEventListener('keydown',onKey);
   $('#stage').addEventListener('click',onStageClick);
+  $('#stage').addEventListener('click',e=>{const l=e.target.closest('a[target]');if(l)setTimeout(()=>l.blur(),0);});
   let mt;document.addEventListener('mousemove',()=>{$('#bar').classList.add('show');clearTimeout(mt);mt=setTimeout(()=>$('#bar').classList.remove('show'),2200);});
   go(S.i,true);
   hostNet();
@@ -779,20 +786,20 @@ function slideHTML(s,i){
   if(s.kind==='leader') return `<section class="slide" data-i="${i}">${head('搶答成績',esc(s.title),esc(s.sub))}<div class="leader" id="lead-${i}"></div>${foot}</section>`;
   if(s.kind==='summary') return `<section class="slide" data-i="${i}">${head('今日共識','我們一起決定的事','以下內容由現場的投票與留言即時產生')}<div class="body" id="summary"></div>${foot}</section>`;
   if(s.kind==='res') return `<section class="slide" data-i="${i}">${head('送給大家的工具','不知道轉去哪？先查這裡','全台 ICOPE 轉介資源資料庫，掃碼就直接打開基隆市。手機上現在也有按鈕可以開啟。')}
-     <div class="joinBox" style="gap:50px"><div class="qrBig" data-qr="r"></div><div style="flex:1;min-width:0">
+     <div class="joinBox" style="gap:50px"><a class="qrlk" href="${RES_URL}" target="_blank" rel="noopener" title="開啟資源資料庫"><div class="qrBig" data-qr="r"></div></a><div style="flex:1;min-width:0">
       <div class="stats" style="grid-template-columns:repeat(3,1fr);gap:18px"><div class="stat hot" style="padding:20px 24px"><div class="n" style="font-size:62px">189<small>個</small></div><div class="l">基隆市轉介單位</div></div>
        <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:62px">8<small>個面向</small></div><div class="l">六力＋用藥、社會照護</div></div>
        <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:62px">22<small>縣市</small></div><div class="l">跨縣市也查得到</div></div></div>
       <div class="card" style="margin-top:18px"><ul><li><b>選行政區、選哪一項異常</b>，列出醫療與非醫療的轉介單位</li><li><b>按電話直接撥號</b>，也能產生 QR Code 給長者或家屬存進通訊錄</li><li><b>幫每位長者存一份轉介清單</b>，做成轉介單或網址交給他</li></ul></div>
-      <p class="sub" style="font-size:22px;margin-top:14px">${RES_SHORT}　｜　整理自衛生局與政府機關公開資料，轉介前請先去電確認</p></div></div>${foot}</section>`;
-  if(s.kind==='yt') return `<section class="slide" data-i="${i}">${head('帶回去','想再多學一點？這些頻道可以看','依六力加用藥、社會照護整理。手機上現在可以直接點開。')}
-     <div class="ytg">${YT.map(([d,cs])=>`<div class="ytc"><b>${d}</b>${cs.map(c=>`<span>${esc(c[0])}</span>`).join('')}</div>`).join('')}</div>
+      <p class="sub" style="font-size:22px;margin-top:14px"><a class="lk" href="${RES_URL}" target="_blank" rel="noopener">開啟資料庫 ↗ ${RES_SHORT}</a>　｜　整理自衛生局與政府機關公開資料，轉介前請先去電確認</p></div></div>${foot}</section>`;
+  if(s.kind==='yt') return `<section class="slide" data-i="${i}">${head('帶回去','想再多學一點？這些頻道可以看','依六力加用藥、社會照護整理。點頻道名稱就會開啟，手機上也可以直接點。')}
+     <div class="ytg">${YT.map(([d,cs])=>`<div class="ytc"><b>${d}</b>${cs.map(c=>`<a href="https://www.youtube.com/${encodeURI(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>`).join('')}</div>`).join('')}</div>
      <div class="card" style="margin-top:16px;background:var(--teal-d);border-color:transparent;padding:18px 28px"><h3 style="color:var(--gold);font-size:25px;margin-bottom:4px">搭配 AI，十分鐘看完一小時的影片</h3>
-      <p style="color:#fff;font-size:22.5px;line-height:1.6"><b>Gemini</b>：在 Chrome 開 gemini.google.com，貼上影片網址，請它「整理重點並附時間點」。　<b>NotebookLM</b>：一次貼多支影片，幫你做摘要、心智圖和小測驗。　<b>ChatGPT</b>：複製影片的轉錄稿貼進去整理。</p></div>
+      <p style="color:#fff;font-size:22.5px;line-height:1.6"><a href="https://gemini.google.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:900">Gemini ↗</a>：在 Chrome 開 gemini.google.com，貼上影片網址，請它「整理重點並附時間點」。　<a href="https://notebooklm.google.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:900">NotebookLM ↗</a>：一次貼多支影片，幫你做摘要、心智圖和小測驗。　<b>ChatGPT</b>：複製影片的轉錄稿貼進去整理。</p></div>
      <div class="src">頻道為引導者整理的參考清單，內容以各頻道為準；聽力目前沒有找到合適的長者衛教頻道。AI 整理的內容請回頭對照原影片</div><div class="pageno">${i+1}／${DECK.length}</div></section>`;
   if(s.kind==='end') return `<section class="slide" data-i="${i}">${head('最後一件事','謝謝大家，請留下你的回饋','掃描 QR Code 填寫滿意度問卷，大約 2 分鐘。')}
-     <div class="joinBox"><div class="qrBig" data-qr="v"></div><div><div class="card" style="max-width:720px"><h3>今天的討論紀錄</h3><p>所有投票結果、文字雲與留言，會整理成會議紀錄提供給衛生局，作為 116 年規劃的參考。</p></div>
-     <p class="sub" style="margin-top:26px">問卷連結：${SURVEY_URL.replace('https://','')}</p>
+     <div class="joinBox"><a class="qrlk" href="${SURVEY_URL}" target="_blank" rel="noopener" title="開啟滿意度問卷"><div class="qrBig" data-qr="v"></div></a><div><div class="card" style="max-width:720px"><h3>今天的討論紀錄</h3><p>所有投票結果、文字雲與留言，會整理成會議紀錄提供給衛生局，作為 116 年規劃的參考。</p></div>
+     <p class="sub" style="margin-top:22px">問卷連結：<a class="lk" href="${SURVEY_URL}" target="_blank" rel="noopener">${SURVEY_URL.replace('https://','')} ↗</a>　｜　<a class="lk" href="${RES_URL}" target="_blank" rel="noopener">轉介資源資料庫 ↗</a></p>
      <p style="font-family:var(--serif);font-size:54px;font-weight:900;color:var(--teal-d);margin-top:30px">明年見，一起把長者接住。</p></div></div>${foot}</section>`;
   return `<section class="slide ${s.kind==='cover'?'cover':s.kind==='sec'?'sec':''}" data-i="${i}">${s.html}${s.kind==='std'?foot:''}</section>`;
 }
