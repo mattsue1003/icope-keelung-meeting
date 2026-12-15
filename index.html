@@ -374,7 +374,7 @@ const ACTS={
   b_consent:{type:'board',label:'同意書｜留言板',q:'你會怎麼跟長者說，他才比較願意簽？分享一句你的說法',hint:'國語、台語都可以，看到好用的說法請按讚',ph:'例如：阿嬤，這張是保護你的，寫清楚資料只能拿來幫你檢查',
     demo:['阿嬤，這張是保護你的，寫清楚資料只能拿來幫你檢查','這是政府免費的檢查，簽了才能幫你登記','跟你打疫苗簽的那張一樣，簽了我們才能幫你做','先做給他看要問什麼，他放心了再簽','請家屬一起聽，家屬點頭長輩就會簽','用台語講：這張是講你的資料袂使烏白用']},
   q5:{type:'quiz',label:'搶答 5',q:'116 年起，下列哪一項「不計入」轉介率的分子？',opts:['只做衛教指導','轉介到失智共照中心','連結社區據點課程','轉介醫療門診'],ans:0,sec:20,
-    ex:'衛教指導與「未轉介」都不計入分子。要有實際的後續處置介入點（醫療、社區資源、長照等）才算。'},
+    ex:'衛教指導與「未轉介」都不計入分子。要把長者連結到後續處置的單位（醫療、社區資源、長照等）並登錄在追蹤表，才算。下一頁說清楚。'},
   q6:{type:'quiz',label:'搶答 6',q:'後測要在評估後多久完成？',opts:['1 個月內','1 至 3 個月','3 至 6 個月','6 至 12 個月'],ans:2,sec:20,
     ex:'後測在評估後 3 至 6 個月完成，而且要先完成追蹤（追蹤可以在後測當天先做）。'},
   q7:{type:'quiz',label:'搶答 7',q:'116 年每位服務人員帳號，每月最多可上傳幾人（含初評、複評）？',opts:['150 人','250 人','350 人','沒有上限'],ans:2,sec:20,
@@ -533,7 +533,7 @@ const DECK=[
  {kind:'std',title:'116 年的五個改變',src:SRC3,html:`${head('116 年新制','116 年，有五件事和今年不一樣')}
    <div class="body">
     <div class="col">
-     <div class="card"><h3>1　轉介率成為新指標</h3><p>複評異常（不含視力、聽力）要有實際的介入點。<b class="hl">只做衛教指導、未轉介都不算。</b></p></div>
+     <div class="card"><h3>1　轉介率成為新指標</h3><p>複評異常的長者（不含視力、聽力），要真的連結到後續處置的單位並登錄，才算轉介。<b class="hl">只做衛教指導、未轉介都不算。</b></p></div>
      <div class="card"><h3>2　首評的定義變嚴格</h3><p>110 至 115 年都沒做過才算首評，滿分門檻從 40% 提高到 <b class="hl">60%</b>。首評每案另加 50 元。</p></div>
      <div class="card"><h3>3　先簽同意書才能評估</h3><p>新增個人資料告知事項暨同意書，長者同意後才進行評估。</p></div>
     </div>
@@ -560,7 +560,28 @@ const DECK=[
     </div>
    </div>`},
  act('b_consent'),
- act('q5'),act('q6'),act('q7'),act('q8'),
+ act('q5'),
+ {kind:'std',title:'轉介率裡的「介入點」是什麼',src:'依據：國民健康署 116 年作業須知（轉介率計算方式與註記）、縣市說明會問答。舉例為引導者整理',html:`${head('116 年新制','轉介率裡的「介入點」，到底是什麼？')}
+   <div class="body" style="flex-direction:column;gap:16px;margin-top:22px">
+    <div class="card" style="background:var(--teal-d);border-color:transparent;padding:20px 30px"><p style="color:#fff;font-size:29px;line-height:1.55"><b style="color:var(--gold)">介入點</b>＝長者複評異常之後，<b style="color:var(--gold)">實際被連結過去、接受後續處置的單位或服務</b>，而且有登錄在系統的追蹤表上。</p></div>
+    <div style="display:flex;gap:16px;flex:1;min-height:0">
+     <div class="card" style="flex:1.25;padding:20px 26px;background:var(--mint);border-color:transparent"><h3 style="color:var(--teal-d)">算（計入轉介率）</h3><ul>
+      <li><b>醫療轉介</b>：轉到相關科別門診</li>
+      <li><b>社區資源</b>：據點、巷弄長照站、營養推廣中心、銀髮健身俱樂部、社區心衛中心</li>
+      <li><b>長照管理中心</b>、<b>失智共照中心</b></li>
+      <li><b>機構直接介入</b>：由本機構直接提供後續處置</li></ul></div>
+     <div class="card" style="flex:.85;padding:20px 26px;background:#FBE3DB;border-color:transparent"><h3 style="color:var(--coral)">不算</h3><ul>
+      <li><b>只做衛教指導</b></li>
+      <li><b>未轉介</b>，包含長者拒絕</li>
+      <li>有轉介，但沒有登錄</li></ul>
+      <p style="font-size:21px;margin-top:10px">只有視力、聽力異常的長者，不在轉介率的計算範圍。</p></div>
+     <div class="card" style="flex:1;padding:20px 26px"><h3>舉例：SPPB 複評異常的阿嬤</h3>
+      <p style="font-size:23px"><b class="hl">不算</b>：教她回家做抬腿運動，發一張衛教單。</p>
+      <p style="font-size:23px;margin-top:10px"><b class="gr">算</b>：幫她聯絡住家附近巷弄長照站的運動班，確認她願意去，並在追蹤表登錄這個去向。</p></div>
+    </div>
+    <div class="card" style="padding:14px 30px;background:#FFF1C9;border-color:transparent"><p style="font-size:24px"><b>轉介率</b>＝有登錄介入點的人數 ÷ 複評異常人數。複評各項（含用藥、社會照護評估）要完整做完才計入。116 年系統的介入點改成各縣市的下拉選單。</p></div>
+   </div>`},
+ act('q6'),act('q7'),act('q8'),
  {kind:'leader',title:'總排行榜',sub:'全部題目總分，恭喜前三名'},
  {kind:'std',title:'轉介到哪裡？誰來幫忙？',src:SRC2,html:`${head('116 年新制','異常之後，可以連結到哪裡？')}
    <div class="body">
@@ -646,7 +667,7 @@ const DECK=[
    <div class="card"><h3>服務前</h3><p>說明目的與流程、取得書面同意，並協助註冊「長者量六力」。</p></div>`),
  act('b_refer',`<div class="card"><h3>現況（10 月底）</h3><p>轉介率 <b class="hl">31.5%</b>、追蹤 70.9%、後測 36.1%。年底追蹤已到 92.9%、後測 67.9%。</p></div>
    <div class="card"><h3>時程</h3><ul><li>追蹤：評估 1 個月後到後測前</li><li>後測：評估後 3 至 6 個月</li><li>追蹤可在後測當天先完成</li></ul></div>`),
- act('c_where',`<div class="card"><h3>算轉介的介入點</h3><ul><li>醫療轉介</li><li>社區資源</li><li>長照管理中心</li><li>失智共照中心</li><li>機構直接介入</li></ul></div>
+ act('c_where',`<div class="card"><h3>算轉介的去向（介入點）</h3><ul><li>醫療轉介</li><li>社區資源</li><li>長照管理中心</li><li>失智共照中心</li><li>機構直接介入</li></ul></div>
    <div class="card" style="background:#FBE3DB;border-color:transparent"><p>只做衛教指導、未轉介，<b class="hl">不計入</b>轉介率。</p></div>`),
  {kind:'res',title:'轉介資源資料庫：不知道轉去哪，先查這裡'},
  act('b_wish',`<div class="card"><h3>衛生局 116 年已規劃</h3><ul><li>實務操作課程：3 月、7 月</li><li>工作坊：4 月</li><li>共學活動：5 月、9 月</li><li>實地訪查與輔導</li><li>社區聯絡員協助媒合</li></ul></div>
