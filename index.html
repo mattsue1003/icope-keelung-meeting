@@ -350,15 +350,15 @@ const ACTS={
     ex:'視力異常最多（10.3%），其次聽力（7%）、行動（5.8%）。資料統計至 115 年 10 月 31 日。'},
   q2b:{type:'quiz',label:'搶答 2-2',q:'那麼，全國初評異常比例「第二高」的是哪一項？',opts:['認知','行動','營養','聽力'],ans:3,sec:20,
     ex:'聽力，占 7%。第三名是行動（5.8%）。視力和聽力沒有複評，但一樣要依需求介入或協助轉介。'},
-  q2c:{type:'quiz',label:'搶答 2-3',q:'全國初評六力中，異常比例「最低」的是哪一項？',opts:['認知','營養','情緒（憂鬱）','行動'],ans:null,guess:1,sec:20,
-    ex:'國健署說明會只公布了前三名（視力、聽力、行動）。這一題的答案由衛生局夥伴現場公布。'},
-  q2d:{type:'quiz',label:'搶答 2-4',q:'回到基隆：115 年基隆市初評，異常比例最高的是哪一項？',opts:['認知','行動','營養','視力','聽力','情緒（憂鬱）'],ans:null,guess:3,sec:20,
-    ex:'基隆 115 年初評視力異常 448 人、聽力異常 229 人。各項的完整比例由衛生局夥伴現場公布。'},
-  q3:{type:'quiz',label:'搶答 3',q:'基隆市 115 年「首次評估率」在第三組六縣市中排第幾？',opts:['第 1 名','第 2 名','第 4 名','第 6 名'],ans:0,sec:20,
+  q2c:{type:'quiz',label:'搶答 2-3',q:'全國初評六力中，異常比例「最低」的是哪一項？',opts:['認知','營養','情緒（憂鬱）','行動'],ans:2,sec:20,
+    ex:'憂鬱只有 0.7%，其次是營養 1.2%、認知 3.3%。這幾項靠問答篩檢，長者願不願意說、我們怎麼問，都會影響結果。'},
+  q2d:{type:'quiz',label:'搶答 2-4',q:'回到基隆：115 年基隆市初評，異常比例最高的是哪一項？',opts:['認知','行動','營養','視力','聽力','情緒（憂鬱）'],ans:3,sec:20,
+    ex:'也是視力，5.5%。接著是聽力 3.0%、行動 2.0%、認知 1.2%、營養 0.9%、憂鬱 0.3%。順序和全國一樣，但每一項都比全國低。'},
+  q3:{type:'quiz',label:'搶答 3',q:'基隆市 115 年「首次評估率」在第三組六縣市中排第幾？',hint:'第三組：基隆市、宜蘭縣、新竹市、苗栗縣、嘉義市、嘉義縣',opts:['第 1 名','第 2 名','第 4 名','第 6 名'],ans:0,sec:20,
     ex:'基隆 66.1%，是第三組最高（第三組平均 57.9%）。找新個案，基隆做得很好。'},
   q4:{type:'quiz',label:'搶答 4',q:'截至 115 年 10 月底，基隆市的「轉介率」大約是多少？',opts:['31.5%','46.4%','59.8%','70%'],ans:0,sec:20,
     ex:'基隆 31.5%，第三組平均 46.4%。116 年轉介率列為新指標，滿分門檻是 70%，這是今天要一起想辦法的重點。'},
-  p_gap:{type:'poll',label:'直覺投票',q:'量達標了，異常率卻比全國低。你的第一個直覺是？',hint:'匿名，選一個最接近的',
+  p_gap:{type:'poll',label:'直覺投票',q:'量達標了，六力異常率卻都比全國低。你的第一個直覺是？',hint:'匿名，選一個最接近的',
     opts:['基隆的長者真的比較健康','來做評估的，多半是比較健康的長者','我們問得、測得還不夠仔細','門診太趕，沒有時間好好做','還看不出來，需要更多資料'],
     demo:[1,1,2,3,1,2,4,1,3,2,1,0]},
   p_hard:{type:'poll',label:'投票',q:'這些工作裡，哪一項最讓你頭痛？',hint:'最多選 2 項',multi:true,max:2,
@@ -482,21 +482,21 @@ const DECK=[
     </div>
     <div style="display:flex;gap:22px">
      <div class="card" style="flex:1"><h3>視力、聽力異常</h3><p>視力 448 人、聽力 229 人（兩項都異常 34 人），共 643 人。其中 610 人（94.9%）有開立個人介入計畫。</p></div>
-     <div class="card" style="flex:1"><h3>兩個可以再進步的地方</h3><p><b class="hl">200 位</b>初評異常的長者沒有完成複評，複評率在各縣市排名倒數第二；後測完成率 <b class="hl">67.9%</b>，還有三成的人沒有回來。</p></div>
+     <div class="card" style="flex:1"><h3>兩個可以再進步的地方</h3><p><b class="hl">200 位</b>初評異常的長者沒有完成複評。10 月底全國複評率 96.7%，基隆 82.7%，22 縣市倒數第二；後測完成率 <b class="hl">67.9%</b>，還有三成的人沒有回來。</p></div>
     </div>
    </div>`},
- {kind:'std',title:'量達標了，異常率卻偏低',src:'全國：國民健康署說明會簡報（統計至 115.10.31）；基隆：衛生局 115 年度成果（截至 115.12.13），以完成初評 11,061 人為分母計算',html:`${head('115 年成果','量達標了，可是異常率比全國低')}
+ {kind:'std',title:'量達標了，異常率卻偏低',src:'異常率與縣市達成率：國民健康署說明會簡報（統計至 115.10.31）；基隆達成率 105.9% 為衛生局截至 115.12.13 的數字',html:`${head('115 年成果','量達標了，可是異常率比全國低')}
    <div class="body" style="margin-top:24px;gap:30px">
     <div class="col" style="flex:.8;gap:16px">
-     <div class="stat hot"><div class="n">105.9<small>%</small></div><div class="l">基隆目標達成率</div><div class="d">全國整體 92.8%（10 月底），還沒到 100%</div></div>
-     <div class="card" style="background:#FFF1C9;border-color:transparent"><h3>想一想</h3><p>人數做到了，是很不容易的成績。<br>但找出來的異常比全國少一半，<b class="hl">是長者比較健康，還是我們沒找到？</b></p></div>
+     <div class="stat hot"><div class="n">105.9<small>%</small></div><div class="l">基隆目標達成率</div><div class="d">10 月底全國整體 92.8%，22 縣市只有 8 個達標</div></div>
+     <div class="card" style="background:#FFF1C9;border-color:transparent"><h3>想一想</h3><p>人數做到了，是很不容易的成績。<br>但六力每一項的異常率都比全國低，<b class="hl">是長者比較健康，還是我們沒找到？</b></p></div>
     </div>
     <div class="col" style="flex:1.3">
-     <div class="card" style="flex:1"><h3>初評異常比例：全國和基隆</h3>
-      <div class="ind" style="grid-template-columns:150px 1fr 150px;row-gap:22px;margin-top:16px;font-size:23px">
-       <div class="lab">任一項異常</div><div><div class="track" style="height:30px;margin-bottom:6px"><div class="fill" style="width:76.5%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(76.5% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">全國 25.5%</span></div><div class="track" style="height:30px"><div class="fill ok" style="width:39.599999999999994%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(39.599999999999994% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 13.2%</span></div></div><div class="tv">1,455 人</div><div class="lab">視力異常</div><div><div class="track" style="height:30px;margin-bottom:6px"><div class="fill" style="width:30.900000000000002%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(30.900000000000002% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">全國 10.3%</span></div><div class="track" style="height:30px"><div class="fill ok" style="width:12.299999999999999%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(12.299999999999999% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 4.1%</span></div></div><div class="tv">448 人</div><div class="lab">聽力異常</div><div><div class="track" style="height:30px;margin-bottom:6px"><div class="fill" style="width:21.0%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(21.0% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">全國 7.0%</span></div><div class="track" style="height:30px"><div class="fill ok" style="width:6.300000000000001%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(6.300000000000001% + 12px);top:0;line-height:30px;font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 2.1%</span></div></div><div class="tv">229 人</div>
+     <div class="card" style="flex:1"><h3>初評六力異常比例：全國和基隆</h3>
+      <div class="ind" style="grid-template-columns:90px 1fr;row-gap:13px;margin-top:12px;font-size:23px">
+       <div class="lab">視力</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:82.4%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(82.4% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 10.3%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:44.0%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(44.0% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 5.5%</span></div></div><div class="lab">聽力</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:56.0%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(56.0% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 7.0%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:24.0%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(24.0% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 3.0%</span></div></div><div class="lab">行動</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:46.4%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(46.4% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 5.8%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:16.0%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(16.0% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 2.0%</span></div></div><div class="lab">認知</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:26.4%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(26.4% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 3.3%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:9.6%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(9.6% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 1.2%</span></div></div><div class="lab">營養</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:9.6%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(9.6% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 1.2%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:7.2%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(7.2% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 0.9%</span></div></div><div class="lab">憂鬱</div><div><div class="track" style="height:22px;margin-bottom:4px"><div class="fill" style="width:5.6%;min-width:0;padding:0;background:#56707A;"></div><span style="position:absolute;left:calc(5.6% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">全國 0.7%</span></div><div class="track" style="height:22px"><div class="fill ok" style="width:2.4%;min-width:0;padding:0;"></div><span style="position:absolute;left:calc(2.4% + 10px);top:0;line-height:22px;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap">基隆 0.3%</span></div></div>
       </div>
-      <p style="font-size:20px;color:var(--soft);margin-top:16px">異常率太高或太低，都是國健署挑選訪查機構的條件之一。</p></div>
+      <p style="font-size:20px;color:var(--soft);margin-top:12px">異常率太高或太低，都是國健署挑選訪查機構的條件之一。</p></div>
     </div>
    </div>`},
  act('p_gap'),
@@ -605,7 +605,7 @@ const DECK=[
    <div class="body" style="margin-top:26px">
     <div class="col">
      <div class="card" style="background:var(--teal-d);border-color:transparent"><h3 style="color:var(--gold)">合家歡健檢的優勢</h3><ul><li style="color:#fff">基隆特有，把 ICOPE 融入社區整合式健檢</li><li style="color:#fff">走進社區，一次接觸到很多長者</li><li style="color:#fff">找得到平常不常進醫院的人</li></ul></div>
-     <div class="card" style="background:#FBE3DB;border-color:transparent"><h3>缺口</h3><ul><li>在社區做完初評，<b class="hl">很多異常的長者沒有做到複評</b></li><li>醫院端收案的長者，複評比較做得到</li><li>全市 200 人未完成複評，複評率 86.25%，排名倒數第二</li></ul></div>
+     <div class="card" style="background:#FBE3DB;border-color:transparent"><h3>缺口</h3><ul><li>在社區做完初評，<b class="hl">很多異常的長者沒有做到複評</b></li><li>醫院端收案的長者，複評比較做得到</li><li>全市 200 人未完成複評；10 月底複評率 82.7%（全國 96.7%），22 縣市倒數第二</li></ul></div>
     </div>
     <div class="col">
      <div class="card" style="flex:1"><h3>可以一起想的方向</h3><ul>
@@ -617,7 +617,7 @@ const DECK=[
     </div>
    </div>`},
  act('p_family'),
- act('b_reassess',`<div class="card"><h3>現況</h3><p>初評任一異常 1,455 人，其中 <b class="hl">200 人</b>沒有完成複評。複評率 86.25%，在各縣市排名<b class="hl">倒數第二</b>，還有優化的空間。</p></div>
+ act('b_reassess',`<div class="card"><h3>現況</h3><p>初評任一異常 1,455 人，其中 <b class="hl">200 人</b>沒有完成複評（複評率 86.25%）。10 月底全國平均 96.7%，基隆 82.7%，22 縣市<b class="hl">倒數第二</b>。</p></div>
    <div class="card"><h3>提醒</h3><p>116 年起，初評有異常但未完成複評者，<b class="hl">不計入服務人數</b>，也不計入首評。</p></div>`),
  act('p_time',`<div class="card"><h3>參考</h3><p>國健署估算合理服務量時，以每位長者 <b class="hl">30 分鐘</b>計算。</p></div>
    <div class="card"><h3>想一想</h3><p>時間夠不夠，會直接影響問得仔不仔細、異常找不找得到。</p></div>`),
@@ -638,7 +638,7 @@ const DECK=[
     </div>
    </div>`},
  act('b_flow'),
- act('p_abn',`<div class="card"><h3>為什麼談這個</h3><p>全國初評任一異常約 <b class="hl">25.5%</b>。異常率太高或太低，都是國健署挑選訪查機構的條件。</p></div>
+ act('p_abn',`<div class="card"><h3>為什麼談這個</h3><p>全國初評任一異常約 <b class="hl">25.5%</b>，基隆六力每一項都低於全國。異常率太高或太低，都是國健署挑選訪查機構的條件。</p></div>
    <div class="card"><h3>國健署訪查建議</h3><ul><li>加強標準化操作訓練，提升異常辨識</li><li>擴大收案來源，主動發掘高齡與高風險長者</li><li>提高醫師參與度</li></ul></div>`),
  act('c_source',`<div class="card"><h3>116 年門檻</h3><p>首評率 ≥ 60%，約要找到 <b class="hl">8,220 位</b>過去六年沒做過的長者。</p></div>
    <div class="card"><h3>別人怎麼做</h3><ul><li>把 ICOPE 放進掛號與門診流程</li><li>結合成人健檢、巡迴醫療</li><li>走進社區據點</li><li>請家屬幫長輩用 LINE 自評</li></ul></div>`),
