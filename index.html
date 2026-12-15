@@ -1220,7 +1220,7 @@ function renderPhone(){
     $('.ph-top').outerHTML=top;
     if(A&&A.type==='board'){const l=$('#posts');if(l)l.innerHTML=postsHTML(st);}
     return;}
-  if(!C.key.startsWith(st.i+'|'))C.draft=(A&&A.multi&&st.mine)?[...st.mine]:[];
+  const dk=st.i+'|'+(A?A.id:'');if(C.dk!==dk){C.dk=dk;C.draft=(A&&A.multi&&st.mine)?[...st.mine]:[];}
   C.key=key;
   let h=top;
   if(!A){
