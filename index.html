@@ -334,12 +334,10 @@ const YT=[
 const ACTS={
   p_org:{type:'poll',label:'暖身投票',q:'你今天代表哪一類單位？',opts:['醫院','診所','藥局','衛生所','衛生局／其他'],
     demo:[0,0,1,1,1,1,1,2,3,3,3,4]},
-  n1:{type:'num',label:'猜數字 1',q:'猜猜看：基隆市現在有幾位 100 歲以上的人瑞？',unit:'位',min:0,max:5000,sec:30,ans:133,range:133,
+  n1:{type:'num',label:'猜數字',q:'猜猜看：基隆市現在有幾位 100 歲以上的人瑞？',unit:'位',min:0,max:5000,sec:30,ans:133,range:133,
     ex:'133 位（115 年 10 月重陽節前，基隆市政府公布）。全市 65 歲以上長者有 83,390 人。'},
   q_life:{type:'quiz',label:'搶答',q:'內政部今年 8 月公布的國人平均壽命是幾歲？',opts:['79.84 歲','80.77 歲','81.27 歲','83.98 歲'],ans:2,sec:20,
     ex:'81.27 歲（女性 84.75、男性 77.93）。但健康平均餘命大約只有 73 歲，中間這 8 年多，就是 ICOPE 想幫長者守住的時間。'},
-  n2:{type:'num',label:'猜數字 2',q:'再猜：基隆市最年長的長者，今年幾歲？',unit:'歲',min:90,max:125,sec:30,ans:null,guess:104,range:8,
-    ex:'答案由衛生局夥伴現場公布。今年重陽節市府慰訪的人瑞當中，就有 104 歲的長者。'},
   c_expect:{type:'cloud',label:'文字雲',q:'用一個詞，說說你對今天的期待',hint:'每人最多 3 個詞，每個詞 8 個字以內',max:3,len:8,
     demo:['有收穫','學到方法','交流','解決轉介','聽聽別人怎麼做','交流','準時下課','有收穫','搞懂新規定','交流','認識夥伴','解決轉介','有收穫','被聽見','搞懂新規定','交流']},
   p_years:{type:'poll',label:'小調查',q:'你做 ICOPE 評估多久了？',opts:['還沒開始，正在了解','今年才開始','1 至 2 年','3 年以上'],
@@ -447,7 +445,7 @@ const DECK=[
    <div class="six"><span>認知</span><span>行動</span><span>營養</span><span>視力</span><span>聽力</span><span>情緒</span></div>`},
  {kind:'join',title:'拿出手機，一起參與',html:''},
  act('p_org'),
- act('n1'),act('q_life'),act('n2'),
+ act('n1'),act('q_life'),
  act('c_expect'),
  act('p_years'),
  {kind:'std',title:'今天怎麼進行',html:`${head('今日流程','兩個小時，我們一起完成三件事')}
