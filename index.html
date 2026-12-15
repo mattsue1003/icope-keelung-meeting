@@ -216,6 +216,11 @@ table.tb{width:100%;border-collapse:collapse;font-size:25px}
 .tlr .tx small{display:block;font-size:21px;color:var(--soft);font-weight:500;margin-top:2px}
 .tlr:nth-child(4) .tx{border-left-color:var(--coral)} .tlr:nth-child(5) .tx{border-left-color:var(--gold)}
 
+/* 延伸學習 */
+.ytg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.ytc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;min-height:128px}
+.ytc b{font-family:var(--serif);font-size:27px;color:var(--coral);margin-bottom:2px}
+.ytc span{font-size:21px;font-weight:700;line-height:1.4;color:#2B4650}
 /* 對話框 */
 #modal{position:fixed;inset:0;background:rgba(11,29,34,.6);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
 .mbox{background:var(--card);border-radius:20px;padding:26px 28px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -314,6 +319,17 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 
+/* ---------------- 延伸學習：YouTube 頻道 ---------------- */
+const YT=[
+ ['認知',[['天主教失智老人基金會','@73990893'],['台灣失智症協會','@tadatada2002']]],
+ ['行動',[['山姆伯伯工作坊','@UncleSamRadio'],['啾c物理治療師','@juicept']]],
+ ['營養',[['好食課','@learneating'],['董氏基金會食品營養中心','@nutrjtf']]],
+ ['視力',[['陳冠博眼科醫師','@drgbchen']]],
+ ['情緒',[['董氏基金會心理衛生中心','@jtfmh']]],
+ ['用藥',[['藥師開講（新北市立聯合醫院）','@ntchpharmacy'],['小周藥師','@pharmachou']]],
+ ['社會照護',[['家庭照顧者關懷總會','@familycaretw'],['弘道老人福利基金會','@HONDAO99']]],
+ ['綜合',[['國民健康署','@hpagov'],['照護線上','@careonline']]]
+];
 /* ---------------- 互動活動定義 ---------------- */
 const ACTS={
   p_org:{type:'poll',label:'暖身投票',q:'你今天代表哪一類單位？',opts:['醫院','診所','藥局','衛生所','衛生局／其他'],
@@ -656,6 +672,7 @@ const DECK=[
      <div class="card" style="background:var(--mint);border-color:transparent"><h3>資格效期</h3><p>2 年內至少評估 30 人，屆期前 1 年完成 150 分鐘繼續教育，才能展延。</p></div>
     </div>
    </div>`},
+ {kind:'yt',title:'延伸學習：YouTube 頻道加上 AI 重點整理'},
  {kind:'end',title:'謝謝大家，請填滿意度問卷'}
 ];
 
@@ -730,6 +747,11 @@ function slideHTML(s,i){
        <div class="stat" style="padding:20px 24px"><div class="n" style="font-size:62px">22<small>縣市</small></div><div class="l">跨縣市也查得到</div></div></div>
       <div class="card" style="margin-top:18px"><ul><li><b>選行政區、選哪一項異常</b>，列出醫療與非醫療的轉介單位</li><li><b>按電話直接撥號</b>，也能產生 QR Code 給長者或家屬存進通訊錄</li><li><b>幫每位長者存一份轉介清單</b>，做成轉介單或網址交給他</li></ul></div>
       <p class="sub" style="font-size:22px;margin-top:14px">${RES_SHORT}　｜　整理自衛生局與政府機關公開資料，轉介前請先去電確認</p></div></div>${foot}</section>`;
+  if(s.kind==='yt') return `<section class="slide" data-i="${i}">${head('帶回去','想再多學一點？這些頻道可以看','依六力加用藥、社會照護整理。手機上現在可以直接點開。')}
+     <div class="ytg">${YT.map(([d,cs])=>`<div class="ytc"><b>${d}</b>${cs.map(c=>`<span>${esc(c[0])}</span>`).join('')}</div>`).join('')}</div>
+     <div class="card" style="margin-top:16px;background:var(--teal-d);border-color:transparent;padding:18px 28px"><h3 style="color:var(--gold);font-size:25px;margin-bottom:4px">搭配 AI，十分鐘看完一小時的影片</h3>
+      <p style="color:#fff;font-size:22.5px;line-height:1.6"><b>Gemini</b>：在 Chrome 開 gemini.google.com，貼上影片網址，請它「整理重點並附時間點」。　<b>NotebookLM</b>：一次貼多支影片，幫你做摘要、心智圖和小測驗。　<b>ChatGPT</b>：複製影片的轉錄稿貼進去整理。</p></div>
+     <div class="src">頻道為引導者整理的參考清單，內容以各頻道為準；聽力目前沒有找到合適的長者衛教頻道。AI 整理的內容請回頭對照原影片</div><div class="pageno">${i+1}／${DECK.length}</div></section>`;
   if(s.kind==='end') return `<section class="slide" data-i="${i}">${head('最後一件事','謝謝大家，請留下你的回饋','掃描 QR Code 填寫滿意度問卷，大約 2 分鐘。')}
      <div class="joinBox"><div class="qrBig" data-qr="v"></div><div><div class="card" style="max-width:720px"><h3>今天的討論紀錄</h3><p>所有投票結果、文字雲與留言，會整理成會議紀錄提供給衛生局，作為 116 年規劃的參考。</p></div>
      <p class="sub" style="margin-top:26px">問卷連結：${SURVEY_URL.replace('https://','')}</p>
@@ -840,6 +862,7 @@ function stateFor(pid){
   if(sl.kind==='leader'||sl.kind==='end'){o.score=score(pid);const r=ranking();o.rank=r.findIndex(x=>x.pid===pid)+1;o.of=r.length;}
   if(sl.kind==='end')o.survey=SURVEY_URL;
   if(sl.kind==='end'||sl.kind==='res')o.resUrl=RES_URL;
+  if(sl.kind==='yt')o.yt=YT;
   if(!id)return o;
   const A=ACTS[id],d=D(id);
   o.act={id,type:A.type,label:A.label,q:A.q,hint:A.hint||'',opts:A.opts||null,multi:!!A.multi,max:A.max||0,len:A.len||0,ph:A.ph||'',sec:A.sec||0};
@@ -1066,6 +1089,9 @@ function renderPhone(){
   if(!A){
     if(st.kind==='end')h+=`<div class="pc"><span class="pb">最後一件事</span><h2>請幫忙填寫滿意度問卷</h2><p class="s">大約 2 分鐘，謝謝你今天的參與。</p><a class="btn c" style="text-align:center;text-decoration:none" href="${esc(st.survey)}" target="_blank" rel="noopener">開啟問卷</a></div>
       <div class="pc"><span class="pb" style="background:var(--teal)">帶回去用</span><h2>全台 ICOPE 轉介資源資料庫</h2><p class="s">不知道轉去哪的時候，先查這裡。</p><a class="btn" style="text-align:center;text-decoration:none" href="${esc(st.resUrl)}" target="_blank" rel="noopener">開啟基隆市轉介資源</a></div>`;
+    else if(st.kind==='yt')h+=`<div class="pc"><span class="pb" style="background:var(--teal)">延伸學習</span><h2>YouTube 頻道</h2><p class="s">點一下就會開啟頻道。看影片時，可以把網址貼到 Gemini 或 NotebookLM，請 AI 幫你整理重點。</p>
+      ${st.yt.map(([d,cs])=>`<p class="s" style="font-weight:900;color:var(--coral);margin-top:14px">${esc(d)}</p>`+cs.map(c=>`<a class="opt" style="text-decoration:none;margin-top:6px" href="https://www.youtube.com/${encodeURI(c[1])}" target="_blank" rel="noopener">▶　${esc(c[0])}</a>`).join('')).join('')}
+      <a class="btn" style="text-align:center;text-decoration:none;margin-top:18px" href="https://gemini.google.com/" target="_blank" rel="noopener">開啟 Gemini</a><a class="btn" style="text-align:center;text-decoration:none" href="https://notebooklm.google.com/" target="_blank" rel="noopener">開啟 NotebookLM</a></div>`;
     else if(st.kind==='res')h+=`<div class="pc"><span class="pb" style="background:var(--teal)">送給大家的工具</span><h2>全台 ICOPE 轉介資源資料庫</h2><p class="s">選行政區和異常項目，就能找到可以轉介的醫療與非醫療單位，按電話直接撥號。建議開啟後加到手機主畫面或書籤。</p><a class="btn c" style="text-align:center;text-decoration:none" href="${esc(st.resUrl)}" target="_blank" rel="noopener">開啟基隆市轉介資源</a><p class="note">開啟後回到這一頁，互動會繼續</p></div>`;
     else if(st.kind==='leader')h+=`<div class="pc"><div class="big"><div class="e">🏆</div><div class="h">${st.rank?`你是第 ${st.rank} 名`:'還沒有得分'}</div><div class="d">目前總分 ${(st.score||0).toLocaleString()} 分<br>排行榜在大螢幕上</div></div></div>`;
     else h+=`<div class="pc"><div class="big"><div class="e">👀</div><div class="h">請看大螢幕</div><div class="d">${esc(st.title)}<br>有互動題目時，這裡會自動出現</div></div></div>`;
